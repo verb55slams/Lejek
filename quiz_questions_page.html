@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz - Plan Wolności Finansowej</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            padding-top: 40px;
+        }
+
+        .progress-container {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            height: 8px;
+            margin-bottom: 40px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: white;
+            border-radius: 50px;
+            transition: width 0.5s ease;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+
+        .progress-text {
+            color: white;
+            text-align: center;
+            margin-bottom: 16px;
+            font-size: 14px;
+            font-weight: 600;
+            opacity: 0.9;
+        }
+
+        .question-card {
+            background: white;
+            border-radius: 24px;
+            padding: 48px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideIn 0.4s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .question-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 18px;
+            margin-bottom: 24px;
+        }
+
+        .question-title {
+            font-size: 28px;
+            font-weight: 800;
+            color: #1a202c;
+            line-height: 1.3;
+            margin-bottom: 32px;
+            letter-spacing: -0.5px;
+        }
+
+        .options {
+            display: grid;
+            gap: 16px;
+        }
+
+        .option {
+            background: #f7fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 20px 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+            transform: translateX(4px);
+        }
+
+        .option.selected {
+            border-color: #667eea;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            box-shadow: 0 4px 20px rgba(102, 126, 234, 0.2);
+        }
+
+        .option-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+
+        .option:hover .option-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .option-content {
+            flex: 1;
+        }
+
+        .option-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 4px;
+        }
+
+        .option-subtitle {
+            font-size: 14px;
+            color: #718096;
+        }
+
+        .radio {
+            width: 24px;
+            height: 24px;
+            border: 2px solid #cbd5e0;
+            border-radius: 50%;
+            position: relative;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .option.selected .radio {
+            border-color: #667eea;
+            background: #667eea;
+        }
+
+        .option.selected .radio::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .button-container {
+            margin-top: 32px;
+            display: flex;
+            gap: 16px;
+        }
+
+        .btn {
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            flex: 1;
+        }
+
+        .btn-back {
+            background: #f7fafc;
+            color: #4a5568;
+            border: 2px solid #e2e8f0;
+        }
+
+        .btn-back:hover {
+            background: #edf2f7;
+            border-color: #cbd5e0;
+        }
+
+        .btn-next {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-next:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(102, 126, 234, 0.5);
+        }
+
+        .btn-next:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .logo {
+            text-align: center;
+            color: white;
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 32px;
+            opacity: 0.95;
+        }
+
+        @media (max-width: 768px) {
+            .question-card {
+                padding: 32px 24px;
+            }
+
+            .question-title {
+                font-size: 22px;
+            }
+
+            .option {
+                padding: 16px 20px;
+            }
+
+            .option-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 20px;
+            }
+
+            .option-title {
+                font-size: 16px;
+            }
+
+            .button-container {
+                flex-direction: column-reverse;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">✨ Demo Lejek</div>
+        
+        <div class="progress-text">Pytanie <span id="currentQ">1</span> z 7</div>
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div class="question-card" id="questionCard">
+            <!-- Pytania będą wstrzykiwane przez JavaScript -->
+        </div>
+
+        <div class="button-container">
+            <button class="btn btn-back" id="backBtn" onclick="previousQuestion()" style="display: none;">
+                ← Wstecz
+            </button>
+            <button class="btn btn-next" id="nextBtn" onclick="nextQuestion()" disabled>
+                Dalej →
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                number: 1,
+                title: "Co jest dla Ciebie dziś największym priorytetem finansowym?",
+                options: [
+                    { icon: "💰", title: "Zwiększenie dochodów", subtitle: "Chcę zarabiać więcej miesięcznie", value: "income" },
+                    { icon: "🏦", title: "Budowa oszczędności", subtitle: "Chcę zabezpieczyć przyszłość", value: "savings" },
+                    { icon: "📈", title: "Inwestowanie kapitału", subtitle: "Chcę pomnażać majątek", value: "investing" },
+                    { icon: "🎯", title: "Wolność finansowa", subtitle: "Chcę żyć z pasywnego dochodu", value: "freedom" }
+                ]
+            },
+            {
+                number: 2,
+                title: "Jaki jest Twój obecny poziom wiedzy finansowej?",
+                options: [
+                    { icon: "🌱", title: "Początkujący", subtitle: "Dopiero zaczynam swoją przygodę", value: "beginner" },
+                    { icon: "📚", title: "Podstawowy", subtitle: "Znam podstawy, ale chcę więcej", value: "basic" },
+                    { icon: "🎓", title: "Średniozaawansowany", subtitle: "Mam doświadczenie i inwestuję", value: "intermediate" },
+                    { icon: "💎", title: "Zaawansowany", subtitle: "Szukam optymalizacji i nowych strategii", value: "advanced" }
+                ]
+            },
+            {
+                number: 3,
+                title: "Ile kapitału możesz przeznaczyć miesięcznie na rozwój finansowy?",
+                options: [
+                    { icon: "🌟", title: "Poniżej 500 zł", subtitle: "Start z małych kwot", value: "low" },
+                    { icon: "💫", title: "500 - 2000 zł", subtitle: "Systematyczne budowanie", value: "medium" },
+                    { icon: "⭐", title: "2000 - 5000 zł", subtitle: "Poważne inwestowanie", value: "high" },
+                    { icon: "🚀", title: "Powyżej 5000 zł", subtitle: "Agresywna strategia wzrostu", value: "premium" }
+                ]
+            },
+            {
+                number: 4,
+                title: "W jakim horyzoncie czasowym chcesz osiągnąć wolność finansową?",
+                options: [
+                    { icon: "⚡", title: "1-2 lata", subtitle: "Jak najszybciej, jestem zdeterminowany", value: "fast" },
+                    { icon: "🎯", title: "3-5 lat", subtitle: "Realistyczny, ale ambitny plan", value: "medium" },
+                    { icon: "🌳", title: "5-10 lat", subtitle: "Długoterminowa, stabilna strategia", value: "longterm" },
+                    { icon: "♾️", title: "Powyżej 10 lat", subtitle: "Buduję dla przyszłych pokoleń", value: "legacy" }
+                ]
+            },
+            {
+                number: 5,
+                title: "Co stanowi dla Ciebie największą przeszkodę finansową?",
+                options: [
+                    { icon: "❓", title: "Brak wiedzy", subtitle: "Nie wiem od czego zacząć", value: "knowledge" },
+                    { icon: "⏰", title: "Brak czasu", subtitle: "Nie mam czasu na edukację", value: "time" },
+                    { icon: "😰", title: "Strach przed ryzykiem", subtitle: "Boję się stracić pieniądze", value: "fear" },
+                    { icon: "🎲", title: "Brak dyscypliny", subtitle: "Trudno mi być konsekwentnym", value: "discipline" }
+                ]
+            },
+            {
+                number: 6,
+                title: "Który styl zarządzania finansami najlepiej Cię opisuje?",
+                options: [
+                    { icon: "🔮", title: "Wizjoner", subtitle: "Myślę o wielkiej wizji i długim terminie", value: "visionary" },
+                    { icon: "📊", title: "Analityk", subtitle: "Potrzebuję danych, liczb i strategii", value: "analyst" },
+                    { icon: "🎨", title: "Eksperymentator", subtitle: "Lubię testować różne możliwości", value: "experimenter" },
+                    { icon: "⚙️", title: "Wykonawca", subtitle: "Chcę gotowego planu do realizacji", value: "executor" }
+                ]
+            },
+            {
+                number: 7,
+                title: "Podaj swój email, aby otrzymać spersonalizowany plan",
+                options: [], // Email input będzie dodany specjalnie
+                isEmail: true
+            }
+        ];
+
+        let currentQuestion = 0;
+        let answers = {};
+
+        function renderQuestion() {
+            const q = questions[currentQuestion];
+            const card = document.getElementById('questionCard');
+            
+            if (q.isEmail) {
+                card.innerHTML = `
+                    <div class="question-number">${q.number}</div>
+                    <div class="question-title">${q.title}</div>
+                    <div style="margin-top: 32px;">
+                        <input type="email" id="emailInput" placeholder="twoj@email.pl" 
+                            style="width: 100%; padding: 20px; font-size: 16px; border: 2px solid #e2e8f0; 
+                            border-radius: 12px; outline: none; transition: all 0.3s ease;"
+                            onkeyup="validateEmail(this.value)">
+                        <p style="margin-top: 16px; color: #718096; font-size: 14px;">
+                            ✓ Bez spamu, tylko Twój spersonalizowany plan<br>
+                            ✓ Możesz wypisać się w każdej chwili
+                        </p>
+                    </div>
+                `;
+                
+                document.getElementById('emailInput').focus();
+                document.getElementById('emailInput').addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter' && validateEmail(this.value)) {
+                        nextQuestion();
+                    }
+                });
+            } else {
+                let optionsHTML = q.options.map((opt, idx) => `
+                    <div class="option" onclick="selectOption(${idx}, '${opt.value}')">
+                        <div class="option-icon">${opt.icon}</div>
+                        <div class="option-content">
+                            <div class="option-title">${opt.title}</div>
+                            <div class="option-subtitle">${opt.subtitle}</div>
+                        </div>
+                        <div class="radio"></div>
+                    </div>
+                `).join('');
+
+                card.innerHTML = `
+                    <div class="question-number">${q.number}</div>
+                    <div class="question-title">${q.title}</div>
+                    <div class="options">
+                        ${optionsHTML}
+                    </div>
+                `;
+            }
+
+            updateProgress();
+            updateButtons();
+        }
+
+        function selectOption(index, value) {
+            const options = document.querySelectorAll('.option');
+            options.forEach(opt => opt.classList.remove('selected'));
+            options[index].classList.add('selected');
+            
+            answers[`q${currentQuestion + 1}`] = value;
+            document.getElementById('nextBtn').disabled = false;
+
+            // Auto-advance po 300ms
+            setTimeout(() => {
+                nextQuestion();
+            }, 300);
+        }
+
+        function validateEmail(email) {
+            const isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+            document.getElementById('nextBtn').disabled = !isValid;
+            
+            if (isValid) {
+                answers.email = email;
+            }
+            
+            return isValid;
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                renderQuestion();
+            } else {
+                // Zakończenie quizu - przekierowanie do analizy
+                finishQuiz();
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                renderQuestion();
+            }
+        }
+
+        function updateProgress() {
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+            document.getElementById('currentQ').textContent = currentQuestion + 1;
+        }
+
+        function updateButtons() {
+            const backBtn = document.getElementById('backBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            
+            backBtn.style.display = currentQuestion > 0 ? 'block' : 'none';
+            
+            if (questions[currentQuestion].isEmail) {
+                nextBtn.textContent = 'Zobacz mój plan →';
+            } else {
+                nextBtn.textContent = 'Dalej →';
+            }
+        }
+
+        function finishQuiz() {
+            console.log('Odpowiedzi użytkownika:', answers);
+            
+            // Animacja zakończenia
+            document.getElementById('questionCard').style.transform = 'scale(0.95)';
+            document.getElementById('questionCard').style.opacity = '0.5';
+            
+            setTimeout(() => {
+                // W rzeczywistej implementacji: przekierowanie do strony analizy
+                alert('🎉 Świetnie!\n\nTeraz przeanalizujemy Twoje odpowiedzi i stworzymy spersonalizowany plan.\n\nW pełnej wersji nastąpi przekierowanie do strony z animacją analizy.');
+                // window.location.href = '/analyzing';
+            }, 500);
+        }
+
+        // Inicjalizacja
+        renderQuestion();
+    </script>
+</body>
+</html>

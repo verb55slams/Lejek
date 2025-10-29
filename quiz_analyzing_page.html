@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analizujemy Twoje odpowiedzi...</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background: white;
+            border-radius: 24px;
+            padding: 60px 48px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        .spinner-container {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 40px;
+        }
+
+        .spinner {
+            width: 120px;
+            height: 120px;
+            border: 8px solid #f0f4ff;
+            border-top: 8px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .spinner-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 48px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.1); }
+        }
+
+        .status-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 16px;
+            min-height: 32px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .progress-container {
+            background: #f0f4ff;
+            border-radius: 50px;
+            height: 12px;
+            margin: 32px 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50px;
+            transition: width 0.3s ease;
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .progress-percent {
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 24px;
+        }
+
+        .steps-list {
+            text-align: left;
+            margin-top: 40px;
+            padding-top: 40px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .step-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+            opacity: 0.4;
+            transition: all 0.5s ease;
+        }
+
+        .step-item.active {
+            opacity: 1;
+        }
+
+        .step-item.completed {
+            opacity: 1;
+        }
+
+        .step-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+            background: #f7fafc;
+            border: 2px solid #e2e8f0;
+            transition: all 0.5s ease;
+        }
+
+        .step-item.active .step-icon {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-color: #667eea;
+            animation: bounce 0.6s ease;
+        }
+
+        .step-item.completed .step-icon {
+            background: #48bb78;
+            border-color: #48bb78;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .step-text {
+            font-size: 16px;
+            color: #4a5568;
+            font-weight: 500;
+        }
+
+        .step-item.active .step-text {
+            color: #1a202c;
+            font-weight: 700;
+        }
+
+        .step-item.completed .step-text {
+            color: #2d3748;
+        }
+
+        .checkmark {
+            color: white;
+        }
+
+        .fun-facts {
+            margin-top: 40px;
+            padding: 24px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+            border-radius: 16px;
+            font-size: 14px;
+            color: #4a5568;
+            font-style: italic;
+        }
+
+        .fun-facts strong {
+            color: #667eea;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 28px;
+            }
+
+            .status-text {
+                font-size: 20px;
+            }
+
+            .progress-percent {
+                font-size: 28px;
+            }
+
+            .spinner-container {
+                width: 100px;
+                height: 100px;
+            }
+
+            .spinner {
+                width: 100px;
+                height: 100px;
+            }
+
+            .spinner-icon {
+                font-size: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="spinner-container">
+            <div class="spinner"></div>
+            <div class="spinner-icon" id="spinnerIcon">🔍</div>
+        </div>
+
+        <div class="progress-percent" id="progressPercent">0%</div>
+        <div class="status-text" id="statusText">Inicjalizacja analizy...</div>
+
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+        </div>
+
+        <div class="steps-list">
+            <div class="step-item" id="step1">
+                <div class="step-icon">🔍</div>
+                <div class="step-text">Analizujemy Twoje odpowiedzi</div>
+            </div>
+            <div class="step-item" id="step2">
+                <div class="step-icon">🎯</div>
+                <div class="step-text">Identyfikujemy Twój profil finansowy</div>
+            </div>
+            <div class="step-item" id="step3">
+                <div class="step-icon">📊</div>
+                <div class="step-text">Dopasowujemy strategię inwestycyjną</div>
+            </div>
+            <div class="step-item" id="step4">
+                <div class="step-icon">💎</div>
+                <div class="step-text">Szacujemy potencjał wzrostu</div>
+            </div>
+            <div class="step-item" id="step5">
+                <div class="step-icon">✨</div>
+                <div class="step-text">Finalizujemy Twój Plan Wolności</div>
+            </div>
+        </div>
+
+        <div class="fun-facts" id="funFact">
+            💡 <strong>Czy wiesz?</strong> 95% milionerów inwestuje regularnie w rozwój osobisty i edukację finansową.
+        </div>
+    </div>
+
+    <script>
+        const steps = [
+            { id: 1, text: 'Analizujemy Twoje odpowiedzi...', icon: '🔍', duration: 2500 },
+            { id: 2, text: 'Identyfikujemy Twój profil finansowy...', icon: '🎯', duration: 2000 },
+            { id: 3, text: 'Dopasowujemy strategię inwestycyjną...', icon: '📊', duration: 2500 },
+            { id: 4, text: 'Szacujemy potencjał wzrostu...', icon: '💎', duration: 2000 },
+            { id: 5, text: 'Finalizujemy Twój Plan Wolności...', icon: '✨', duration: 2000 }
+        ];
+
+        const funFacts = [
+            '💡 <strong>Czy wiesz?</strong> 95% milionerów inwestuje regularnie w rozwój osobisty i edukację finansową.',
+            '📈 <strong>Ciekawy fakt:</strong> Przeciętny milioner czyta 1 książkę miesięcznie o finansach lub biznesie.',
+            '⏰ <strong>Wiedziałeś?</strong> Rozpoczęcie inwestowania w wieku 25 lat może dać 10x więcej kapitału niż start w wieku 35.',
+            '🎯 <strong>Statystyka:</strong> 88% milionerów poświęca minimum 30 minut dziennie na samokształcenie.',
+            '💰 <strong>Fakt:</strong> Efekt składania procentu to najsilniejsza siła w budowaniu majątku długoterminowego.'
+        ];
+
+        let currentStep = 0;
+        let progress = 0;
+        let currentFactIndex = 0;
+
+        function updateProgress() {
+            const progressBar = document.getElementById('progressBar');
+            const progressPercent = document.getElementById('progressPercent');
+            const statusText = document.getElementById('statusText');
+            const spinnerIcon = document.getElementById('spinnerIcon');
+
+            if (progress <= 100) {
+                progress += 1;
+                progressBar.style.width = progress + '%';
+                progressPercent.textContent = progress + '%';
+
+                // Aktualizacja kroków
+                const stepThreshold = 100 / steps.length;
+                const newStep = Math.floor(progress / stepThreshold);
+
+                if (newStep > currentStep && newStep < steps.length) {
+                    // Zakończ poprzedni krok
+                    if (currentStep > 0) {
+                        const prevStepEl = document.getElementById('step' + currentStep);
+                        prevStepEl.classList.remove('active');
+                        prevStepEl.classList.add('completed');
+                        prevStepEl.querySelector('.step-icon').innerHTML = '<span class="checkmark">✓</span>';
+                    }
+
+                    currentStep = newStep;
+                    const step = steps[currentStep];
+                    
+                    // Aktywuj nowy krok
+                    const stepEl = document.getElementById('step' + (currentStep + 1));
+                    stepEl.classList.add('active');
+                    
+                    // Aktualizuj tekst i ikonę
+                    statusText.textContent = step.text;
+                    spinnerIcon.textContent = step.icon;
+                }
+
+                requestAnimationFrame(updateProgress);
+            } else {
+                // Zakończ ostatni krok
+                const lastStepEl = document.getElementById('step5');
+                lastStepEl.classList.remove('active');
+                lastStepEl.classList.add('completed');
+                lastStepEl.querySelector('.step-icon').innerHTML = '<span class="checkmark">✓</span>';
+                
+                statusText.textContent = '✅ Gotowe! Przekierowujemy...';
+                
+                setTimeout(() => {
+                    // W rzeczywistej implementacji: redirect do strony wyników
+                    alert('🎉 Analiza zakończona!\n\nW pełnej wersji nastąpi przekierowanie do strony z Twoim spersonalizowanym planem i ofertą.');
+                    // window.location.href = '/results';
+                }, 1000);
+            }
+        }
+
+        // Aktywuj pierwszy krok
+        document.getElementById('step1').classList.add('active');
+
+        // Zmiana fun facts co 4 sekundy
+        setInterval(() => {
+            currentFactIndex = (currentFactIndex + 1) % funFacts.length;
+            const funFactEl = document.getElementById('funFact');
+            funFactEl.style.opacity = '0';
+            setTimeout(() => {
+                funFactEl.innerHTML = funFacts[currentFactIndex];
+                funFactEl.style.opacity = '1';
+            }, 300);
+        }, 4000);
+
+        // Start animacji po 500ms
+        setTimeout(() => {
+            updateProgress();
+        }, 500);
+    </script>
+</body>
+</html>

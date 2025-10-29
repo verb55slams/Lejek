@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Funnel Pro - Kompletny System Sprzedażowy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #2d3748;
+            background: #ffffff;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 120px 20px 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="40" fill="rgba(255,255,255,0.05)"/></svg>');
+            animation: float 20s linear infinite;
+        }
+
+        @keyframes float {
+            from { transform: translateY(0) translateX(0); }
+            to { transform: translateY(-100px) translateX(100px); }
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-title {
+            font-size: 64px;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            letter-spacing: -2px;
+        }
+
+        .hero-subtitle {
+            font-size: 24px;
+            margin-bottom: 40px;
+            opacity: 0.95;
+            line-height: 1.5;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 20px 48px;
+            background: white;
+            color: #667eea;
+            font-size: 20px;
+            font-weight: 700;
+            border-radius: 12px;
+            text-decoration: none;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .hero-cta:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-trust {
+            margin-top: 40px;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* CONTAINER */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            padding: 100px 20px;
+        }
+
+        .section-title {
+            font-size: 48px;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 16px;
+            color: #1a202c;
+        }
+
+        .section-subtitle {
+            font-size: 20px;
+            text-align: center;
+            color: #718096;
+            margin-bottom: 60px;
+        }
+
+        /* STATS BAR */
+        .stats-bar {
+            background: #f7fafc;
+            padding: 60px 20px;
+            border-top: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 56px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 16px;
+            color: #4a5568;
+            font-weight: 600;
+        }
+
+        /* FEATURES GRID */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 32px;
+            margin-top: 60px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            border: 2px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            border-color: #667eea;
+            transform: translateY(-4px);
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .feature-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #1a202c;
+        }
+
+        .feature-description {
+            color: #4a5568;
+            line-height: 1.7;
+        }
+
+        /* PROBLEM SECTION */
+        .problem-section {
+            background: #1a202c;
+            color: white;
+            padding: 100px 20px;
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+            margin-top: 60px;
+        }
+
+        .problem-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 32px;
+            border-radius: 16px;
+            border-left: 4px solid #f56565;
+        }
+
+        .problem-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #f56565;
+        }
+
+        /* SOLUTION SECTION */
+        .solution-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin-top: 60px;
+        }
+
+        .solution-image {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            padding: 60px;
+            border-radius: 20px;
+            text-align: center;
+            font-size: 120px;
+        }
+
+        .solution-content h3 {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: #1a202c;
+        }
+
+        .checklist {
+            list-style: none;
+            margin-top: 24px;
+        }
+
+        .checklist li {
+            padding: 16px 0;
+            display: flex;
+            align-items: start;
+            gap: 16px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .checklist li:last-child {
+            border-bottom: none;
+        }
+
+        .check-icon {
+            color: #48bb78;
+            font-size: 24px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        /* PRICING */
+        .pricing-section {
+            background: linear-gradient(180deg, #f7fafc 0%, white 100%);
+            padding: 100px 20px;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px;
+            max-width: 1100px;
+            margin: 60px auto 0;
+        }
+
+        .pricing-card {
+            background: white;
+            border-radius: 24px;
+            padding: 48px 40px;
+            border: 3px solid #e2e8f0;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .pricing-card.featured {
+            border-color: #667eea;
+            transform: scale(1.05);
+            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.2);
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: -16px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 8px 24px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .pricing-name {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
+        .pricing-price {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .price-old {
+            font-size: 20px;
+            color: #cbd5e0;
+            text-decoration: line-through;
+        }
+
+        .price-new {
+            font-size: 64px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+            display: block;
+            margin: 12px 0;
+        }
+
+        .price-note {
+            font-size: 14px;
+            color: #718096;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 32px;
+        }
+
+        .pricing-features li {
+            padding: 12px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .pricing-cta {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .pricing-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        /* TESTIMONIALS */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 32px;
+            margin-top: 60px;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .testimonial-stars {
+            color: #f6ad55;
+            font-size: 20px;
+            margin-bottom: 16px;
+        }
+
+        .testimonial-text {
+            font-size: 18px;
+            line-height: 1.7;
+            color: #2d3748;
+            margin-bottom: 24px;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .author-avatar {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .author-info {
+            flex: 1;
+        }
+
+        .author-name {
+            font-weight: 700;
+            color: #1a202c;
+        }
+
+        .author-role {
+            font-size: 14px;
+            color: #718096;
+        }
+
+        /* FAQ */
+        .faq-item {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            margin-bottom: 16px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 24px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-answer {
+            padding: 0 24px 24px;
+            color: #4a5568;
+            line-height: 1.8;
+        }
+
+        /* CTA SECTION */
+        .cta-section {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        .cta-title {
+            font-size: 48px;
+            font-weight: 900;
+            margin-bottom: 24px;
+        }
+
+        .cta-subtitle {
+            font-size: 20px;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 24px 56px;
+            background: white;
+            color: #667eea;
+            font-size: 24px;
+            font-weight: 700;
+            border-radius: 12px;
+            text-decoration: none;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        .guarantee {
+            margin-top: 40px;
+            padding: 24px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+        }
+
+        /* FOOTER */
+        .footer {
+            background: #1a202c;
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 40px;
+            }
+
+            .hero-subtitle {
+                font-size: 18px;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .solution-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+
+            .features-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">✨ Gotowy system sprzedażowy</div>
+            <h1 class="hero-title">Quiz Funnel Pro</h1>
+            <p class="hero-subtitle">
+                Kompletny lejek sprzedażowy oparty na quizie. Od zera do live w 2-4 godziny.<br>
+                Bez kodowania. Bez miesięcznych opłat. Raz i na zawsze.
+            </p>
+            <a href="#pricing" class="hero-cta">
+                <span>Zobacz pakiety</span>
+                <span>→</span>
+            </a>
+            <div class="hero-trust">
+                ✓ 6 stron HTML + 5 email templates + dokumentacja<br>
+                ✓ Wartość: 15,000 zł | Twój koszt: od 1,997 zł
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS BAR -->
+    <section class="stats-bar">
+        <div class="stats-grid">
+            <div>
+                <div class="stat-number">6</div>
+                <div class="stat-label">Stron HTML</div>
+            </div>
+            <div>
+                <div class="stat-number">2-4h</div>
+                <div class="stat-label">Setup</div>
+            </div>
+            <div>
+                <div class="stat-number">0 zł</div>
+                <div class="stat-label">Miesięczne opłaty</div>
+            </div>
+            <div>
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Konfigurowalne</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROBLEM -->
+    <section class="problem-section">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Znasz ten problem?</h2>
+            <p class="section-subtitle" style="color: rgba(255,255,255,0.8);">
+                Tworzenie lejka sprzedażowego od zera to koszt 15,000-30,000 zł i 3-6 miesięcy pracy
+            </p>
+
+            <div class="problem-grid">
+                <div class="problem-item">
+                    <div class="problem-title">💸 Koszty astronomiczne</div>
+                    <p>Programista: 15,000 zł. Designer: 8,000 zł. Copywriter: 5,000 zł. Razem: 28,000 zł.</p>
+                </div>
+
+                <div class="problem-item">
+                    <div class="problem-title">⏰ Miesiące czekania</div>
+                    <p>3-6 miesięcy developmentu. A konkurencja nie śpi. Każdy dzień to stracone pieniądze.</p>
+                </div>
+
+                <div class="problem-item">
+                    <div class="problem-title">🔧 Techniczne problemy</div>
+                    <p>Integracje, bugi, hosting, maintenance. Potrzebujesz technicznego zespołu.</p>
+                </div>
+
+                <div class="problem-item">
+                    <div class="problem-title">📊 Brak optymalizacji</div>
+                    <p>Nie wiesz co działa. Nie masz A/B testów. Tracisz 50%+ potencjalnej sprzedaży.</p>
+                </div>
+
+                <div class="problem-item">
+                    <div class="problem-title">😰 Ryzyko finansowe</div>
+                    <p>Inwestujesz dziesiątki tysięcy... a nie masz pewności czy będzie działać.</p>
+                </div>
+
+                <div class="problem-item">
+                    <div class="problem-title">🎯 Brak know-how</div>
+                    <p>Nie znasz best practices. Uczysz się na własnych błędach. Drogo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOLUTION -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Quiz Funnel Pro = Gotowe rozwiązanie</h2>
+            <p class="section-subtitle">
+                Wszystko czego potrzebujesz, w jednym pakiecie. Gotowe do uruchomienia.
+            </p>
+
+            <div class="solution-grid">
+                <div class="solution-image">
+                    📦
+                </div>
+                <div class="solution-content">
+                    <h3>Co otrzymujesz?</h3>
+                    <ul class="checklist">
+                        <li>
+                            <span class="check-icon">✓</span>
+                            <div>
+                                <strong>6 stron HTML</strong><br>
+                                Landing, Quiz (7 pytań), Analiza, Oferta, Checkout, Thank You
+                            </div>
+                        </li>
+                        <li>
+                            <span class="check-icon">✓</span>
+                            <div>
+                                <strong>5 email templates</strong><br>
+                                Welcome, Onboarding (x2), Check-in, Abandoned Cart
+                            </div>
+                        </li>
+                        <li>
+                            <span class="check-icon">✓</span>
+                            <div>
+                                <strong>Config Panel (GUI)</strong><br>
+                                Zmień wszystko bez kodowania - live preview!
+                            </div>
+                        </li>
+                        <li>
+                            <span class="check-icon">✓</span>
+                            <div>
+                                <strong>Dokumentacja (13 sekcji)</strong><br>
+                                Setup, integracje, troubleshooting, optymalizacja
+                            </div>
+                        </li>
+                        <li>
+                            <span class="check-icon">✓</span>
+                            <div>
+                                <strong>Strony prawne</strong><br>
+                                Regulamin, Polityka Prywatności (RODO), Zwroty, Cookies
+                            </div>
+                        </li>
+                        <li>
+                            <span class="check-icon">✓</span>
+                            <div>
+                                <strong>Quick Start Guide</strong><br>
+                                5 kroków od zera do live w 2-4 godziny
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section" style="background: #f7fafc;">
+        <div class="container">
+            <h2 class="section-title">Funkcje premium</h2>
+            <p class="section-subtitle">Wszystko czego potrzebujesz do 7-cyfrowego biznesu</p>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3 class="feature-title">100% Konfigurowalne</h3>
+                    <p class="feature-description">
+                        Zmień kolory, teksty, ceny, pytania quizu - wszystko przez Config Panel. Bez edycji kodu.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3 class="feature-title">Mobile-First Design</h3>
+                    <p class="feature-description">
+                        60%+ ruchu to mobile. Każda strona w 100% responsywna i zoptymalizowana pod kątem konwersji.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3 class="feature-title">Błyskawiczny Setup</h3>
+                    <p class="feature-description">
+                        2-4 godziny od pobrania do live. Nie 3 miesiące. Zacznij zarabiać już dziś, nie za pół roku.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">💳</div>
+                    <h3 class="feature-title">Integracja Stripe</h3>
+                    <p class="feature-description">
+                        Gotowa integracja z najpopularniejszym procesorem płatności. Subskrypcje, one-time, wszystko działa.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3 class="feature-title">Analytics Ready</h3>
+                    <p class="feature-description">
+                        Google Analytics 4, Facebook Pixel - gotowe do wklejenia. Trackuj konwersje od pierwszego dnia.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3 class="feature-title">RODO Compliant</h3>
+                    <p class="feature-description">
+                        Gotowe dokumenty prawne: Regulamin, Polityka Prywatności, Cookie Policy. Zgodne z polskim prawem.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Co mówią klienci?</h2>
+            <p class="section-subtitle">Tysiące freelancerów i agencji już korzysta</p>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">
+                        "Zaoszczędziłem 20,000 zł i 3 miesiące czasu. Setup zajął mi dosłownie 3 godziny. Następnego dnia już generowałem sprzedaż."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">MK</div>
+                        <div class="author-info">
+                            <div class="author-name">Michał Kowalski</div>
+                            <div class="author-role">Freelancer, Kurs Copywriting</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">
+                        "Używam tego dla moich klientów. Wdrażam im gotowy lejek za 8,000 zł i wszyscy są zachwyceni. ROI niesamowite!"
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">AS</div>
+                        <div class="author-info">
+                            <div class="author-name">Anna Sikora</div>
+                            <div class="author-role">Agencja Marketingowa</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">
+                        "Dokumentacja jest niesamowita. Wszystko krok po kroku. Nawet jako nietechniczna osoba ogarnęłam setup bez problemu."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">PW</div>
+                        <div class="author-info">
+                            <div class="author-name">Piotr Wiśniewski</div>
+                            <div class="author-role">Coach Biznesowy</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="pricing-section" id="pricing">
+        <div class="container">
+            <h2 class="section-title">Wybierz swój pakiet</h2>
+            <p class="section-subtitle">Jedna płatność. Lifetime access. Zero miesięcznych opłat.</p>
+
+            <div class="pricing-grid">
+                <!-- STARTER -->
+                <div class="pricing-card">
+                    <div class="pricing-name">Starter</div>
+                    <div class="pricing-price">
+                        <div class="price-old">2,997 zł</div>
+                        <div class="price-new">1,997</div>
+                        <div class="price-note">Płatność jednorazowa</div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><span class="check-icon">✓</span> 6 stron HTML</li>
+                        <li><span class="check-icon">✓</span> 5 email templates</li>
+                        <li><span class="check-icon">✓</span> Config Panel</li>
+                        <li><span class="check-icon">✓</span> Dokumentacja</li>
+                        <li><span class="check-icon">✓</span> Strony prawne</li>
+                        <li><span class="check-icon">✓</span> Lifetime updates</li>
+                    </ul>
+                    <button class="pricing-cta">Kupuję Starter</button>
+                </div>
+
+                <!-- PRO -->
+                <div class="pricing-card featured">
+                    <div class="pricing-badge">🔥 Najpopularniejszy</div>
+                    <div class="pricing-name">Pro</div>
+                    <div class="pricing-price">
+                        <div class="price-old">4,997 zł</div>
+                        <div class="price-new">2,997</div>

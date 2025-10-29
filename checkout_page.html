@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finalizacja zamówienia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f7fafc;
+            color: #2d3748;
+        }
+
+        .progress-bar {
+            background: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .progress-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .progress-steps {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        .progress-line {
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: #e2e8f0;
+            z-index: 1;
+        }
+
+        .progress-line-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            width: 66%;
+            transition: width 0.3s ease;
+        }
+
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: white;
+            border: 3px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .step.completed .step-circle {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            border-color: #48bb78;
+            color: white;
+        }
+
+        .step.active .step-circle {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-color: #667eea;
+            color: white;
+        }
+
+        .step-label {
+            font-size: 13px;
+            color: #718096;
+            font-weight: 600;
+        }
+
+        .step.active .step-label {
+            color: #667eea;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 32px;
+        }
+
+        .main-section {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 24px;
+            color: #1a202c;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 8px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px 16px;
+            font-size: 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .form-input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-input.error {
+            border-color: #f56565;
+        }
+
+        .error-message {
+            color: #f56565;
+            font-size: 13px;
+            margin-top: 6px;
+            display: none;
+        }
+
+        .form-input.error + .error-message {
+            display: block;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .card-input-group {
+            position: relative;
+        }
+
+        .card-icon {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 24px;
+            pointer-events: none;
+        }
+
+        .security-badges {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px;
+            background: #f7fafc;
+            border-radius: 8px;
+            margin-top: 16px;
+            font-size: 13px;
+            color: #4a5568;
+        }
+
+        .security-icon {
+            font-size: 20px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .checkbox {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: #667eea;
+        }
+
+        .checkbox-label {
+            font-size: 14px;
+            line-height: 1.5;
+            color: #4a5568;
+            flex: 1;
+        }
+
+        .checkbox-label a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .checkbox-label a:hover {
+            text-decoration: underline;
+        }
+
+        .submit-button {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 18px 32px;
+            font-size: 18px;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 24px;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(102, 126, 234, 0.5);
+        }
+
+        .submit-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .sidebar {
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+
+        .order-summary {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .summary-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+
+        .plan-info {
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+            border-radius: 12px;
+            margin-bottom: 24px;
+        }
+
+        .plan-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 8px;
+        }
+
+        .plan-duration {
+            font-size: 14px;
+            color: #718096;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .summary-row:last-child {
+            border-bottom: none;
+            padding-top: 16px;
+            margin-top: 8px;
+            border-top: 2px solid #e2e8f0;
+        }
+
+        .summary-label {
+            font-size: 14px;
+            color: #4a5568;
+        }
+
+        .summary-value {
+            font-size: 14px;
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        .summary-row:last-child .summary-label {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1a202c;
+        }
+
+        .summary-row:last-child .summary-value {
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .discount-badge {
+            background: linear-gradient(135deg, #f56565 0%, #c53030 100%);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .features-list {
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .features-title {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #2d3748;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 0;
+            font-size: 13px;
+            color: #4a5568;
+        }
+
+        .feature-check {
+            color: #48bb78;
+            font-weight: 700;
+        }
+
+        .guarantee-box {
+            background: linear-gradient(135deg, rgba(72, 187, 120, 0.1) 0%, rgba(56, 161, 105, 0.1) 100%);
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 24px;
+            text-align: center;
+        }
+
+        .guarantee-icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .guarantee-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 4px;
+        }
+
+        .guarantee-text {
+            font-size: 12px;
+            color: #4a5568;
+            line-height: 1.4;
+        }
+
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .trust-badge {
+            text-align: center;
+        }
+
+        .trust-icon {
+            font-size: 24px;
+            margin-bottom: 4px;
+        }
+
+        .trust-label {
+            font-size: 11px;
+            color: #718096;
+        }
+
+        @media (max-width: 968px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: static;
+                order: -1;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .progress-steps {
+                justify-content: space-around;
+            }
+
+            .step-label {
+                font-size: 11px;
+            }
+        }
+
+        .loading-spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-left: 12px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .submit-button.loading .loading-spinner {
+            display: inline-block;
+        }
+
+        .submit-button.loading {
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- KONFIGURACJA -->
+    <script>
+        const CHECKOUT_CONFIG = {
+            // Dane zamówienia (normalnie z URL params)
+            selectedPlan: {
+                name: "Pro",
+                duration: "4 tygodnie",
+                oldPrice: 349,
+                newPrice: 209,
+                discount: 40,
+                features: [
+                    "Dostęp do wszystkich modułów",
+                    "Zaawansowane strategie",
+                    "Dostęp do społeczności",
+                    "Priority support",
+                    "Bonusowe szablony"
+                ]
+            },
+            
+            // Dane produktu
+            brandName: "Demo Lejek",
+            productName: "Plan Wolności Finansowej",
+            
+            // Gwarancja
+            guaranteeDays: 14,
+            
+            // Stripe/Płatności
+            stripePublicKey: "pk_test_...", // Tu wstaw swój klucz
+            
+            // Redirect po zakupie
+            successUrl: "/thank-you",
+            cancelUrl: "/checkout"
+        };
+    </script>
+
+    <!-- PROGRESS BAR -->
+    <div class="progress-bar">
+        <div class="progress-container">
+            <div class="progress-steps">
+                <div class="progress-line">
+                    <div class="progress-line-fill"></div>
+                </div>
+                
+                <div class="step completed">
+                    <div class="step-circle">✓</div>
+                    <div class="step-label">Quiz</div>
+                </div>
+                
+                <div class="step completed">
+                    <div class="step-circle">✓</div>
+                    <div class="step-label">Analiza</div>
+                </div>
+                
+                <div class="step active">
+                    <div class="step-circle">3</div>
+                    <div class="step-label">Płatność</div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-circle">4</div>
+                    <div class="step-label">Dostęp</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- GŁÓWNA SEKCJA -->
+        <div class="main-section">
+            <div class="section-title">
+                🎉 Ostatni krok do rozpoczęcia transformacji!
+            </div>
+
+            <form id="checkoutForm">
+                <!-- DANE OSOBOWE -->
+                <div class="form-group">
+                    <label class="form-label" for="firstName">Imię *</label>
+                    <input 
+                        type="text" 
+                        id="firstName" 
+                        class="form-input" 
+                        placeholder="Jan"
+                        required
+                    >
+                    <div class="error-message">Proszę podać imię</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="lastName">Nazwisko *</label>
+                    <input 
+                        type="text" 
+                        id="lastName" 
+                        class="form-input" 
+                        placeholder="Kowalski"
+                        required
+                    >
+                    <div class="error-message">Proszę podać nazwisko</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="email">Email *</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        class="form-input" 
+                        placeholder="jan@example.com"
+                        required
+                    >
+                    <div class="error-message">Proszę podać poprawny email</div>
+                </div>
+
+                <!-- DANE KARTY -->
+                <div class="section-title" style="margin-top: 40px;">
+                    💳 Dane płatności
+                </div>
+
+                <div class="form-group card-input-group">
+                    <label class="form-label" for="cardNumber">Numer karty *</label>
+                    <input 
+                        type="text" 
+                        id="cardNumber" 
+                        class="form-input" 
+                        placeholder="1234 5678 9012 3456"
+                        maxlength="19"
+                        required
+                    >
+                    <div class="card-icon">💳</div>
+                    <div class="error-message">Proszę podać poprawny numer karty</div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="cardExpiry">Data ważności *</label>
+                        <input 
+                            type="text" 
+                            id="cardExpiry" 
+                            class="form-input" 
+                            placeholder="MM/RR"
+                            maxlength="5"
+                            required
+                        >
+                        <div class="error-message">Format: MM/RR</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="cardCvc">CVC/CVV *</label>
+                        <input 
+                            type="text" 
+                            id="cardCvc" 
+                            class="form-input" 
+                            placeholder="123"
+                            maxlength="4"
+                            required
+                        >
+                        <div class="error-message">3-4 cyfry z tyłu karty</div>
+                    </div>
+                </div>
+
+                <div class="security-badges">
+                    <div class="security-icon">🔒</div>
+                    <div>
+                        <strong>Bezpieczna płatność przez Stripe</strong><br>
+                        Twoje dane są chronione szyfrowaniem SSL
+                    </div>
+                </div>
+
+                <!-- ZGODY -->
+                <div class="checkbox-group">
+                    <input type="checkbox" id="terms" class="checkbox" required>
+                    <label for="terms" class="checkbox-label">
+                        Akceptuję <a href="#" target="_blank">Regulamin</a> i <a href="#" target="_blank">Politykę Prywatności</a>. Rozumiem, że subskrypcja będzie automatycznie odnawiana co <span id="renewalPeriod"></span> i mogę ją anulować w dowolnym momencie.
+                    </label>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="marketing" class="checkbox">
+                    <label for="marketing" class="checkbox-label">
+                        Chcę otrzymywać emaile z poradami i materiałami edukacyjnymi (opcjonalne)
+                    </label>
+                </div>
+
+                <!-- PRZYCISK SUBMIT -->
+                <button type="submit" class="submit-button" id="submitBtn">
+                    <span id="submitText">🔒 Zamów i zapłać <span id="finalPrice"></span> zł</span>
+                    <div class="loading-spinner"></div>
+                </button>
+            </form>
+        </div>
+
+        <!-- SIDEBAR - PODSUMOWANIE -->
+        <div class="sidebar">
+            <div class="order-summary">
+                <div class="summary-title">Podsumowanie zamówienia</div>
+
+                <div class="plan-info">
+                    <div class="plan-name" id="planName"></div>
+                    <div class="plan-duration" id="planDuration"></div>
+                </div>
+
+                <div class="summary-row">
+                    <div class="summary-label">Cena podstawowa</div>
+                    <div class="summary-value"><span id="oldPrice"></span> zł</div>
+                </div>
+
+                <div class="summary-row">
+                    <div class="summary-label">
+                        Rabat <span class="discount-badge" id="discountBadge"></span>
+                    </div>
+                    <div class="summary-value" style="color: #f56565;">-<span id="discountAmount"></span> zł</div>
+                </div>
+
+                <div class="summary-row">
+                    <div class="summary-label">Do zapłaty</div>
+                    <div class="summary-value" id="totalPrice"></div>
+                </div>
+
+                <div class="features-list">
+                    <div class="features-title">✨ Co otrzymasz:</div>
+                    <div id="featuresList"></div>
+                </div>
+
+                <div class="guarantee-box">
+                    <div class="guarantee-icon">🛡️</div>
+                    <div class="guarantee-title">Gwarancja satysfakcji</div>
+                    <div class="guarantee-text">
+                        Jeśli w ciągu <strong id="guaranteeDays"></strong> dni zmienisz zdanie, zwrócimy 100% pieniędzy
+                    </div>
+                </div>
+
+                <div class="trust-badges">
+                    <div class="trust-badge">
+                        <div class="trust-icon">🔒</div>
+                        <div class="trust-label">SSL</div>
+                    </div>
+                    <div class="trust-badge">
+                        <div class="trust-icon">💳</div>
+                        <div class="trust-label">Stripe</div>
+                    </div>
+                    <div class="trust-badge">
+                        <div class="trust-icon">✓</div>
+                        <div class="trust-label">Verified</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // WSTRZYKNIĘCIE DANYCH Z KONFIGURACJI
+        const plan = CHECKOUT_CONFIG.selectedPlan;
+        
+        document.getElementById('planName').textContent = `Plan ${plan.name}`;
+        document.getElementById('planDuration').textContent = `Dostęp na ${plan.duration}`;
+        document.getElementById('oldPrice').textContent = plan.oldPrice;
+        document.getElementById('discountBadge').textContent = `-${plan.discount}%`;
+        document.getElementById('discountAmount').textContent = plan.oldPrice - plan.newPrice;
+        document.getElementById('totalPrice').textContent = plan.newPrice + ' zł';
+        document.getElementById('finalPrice').textContent = plan.newPrice;
+        document.getElementById('guaranteeDays').textContent = CHECKOUT_CONFIG.guaranteeDays;
+        document.getElementById('renewalPeriod').textContent = plan.duration;
+
+        // FEATURES
+        const featuresHTML = plan.features.map(f => `
+            <div class="feature-item">
+                <span class="feature-check">✓</span>
+                <span>${f}</span>
+            </div>
+        `).join('');
+        document.getElementById('featuresList').innerHTML = featuresHTML;
+
+        // FORMATOWANIE NUMERU KARTY
+        document.getElementById('cardNumber').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\s/g, '');
+            let formattedValue = value.match(/.{1,4}/g)?.join(' ') || value;
+            e.target.value = formattedValue;
+        });
+
+        // FORMATOWANIE DATY WAŻNOŚCI
+        document.getElementById('cardExpiry').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length >= 2) {
+                value = value.slice(0, 2) + '/' + value.slice(2, 4);
+            }
+            e.target.value = value;
+        });
+
+        // TYLKO CYFRY W CVC
+        document.getElementById('cardCvc').addEventListener('input', function(e) {
+            e.target.value = e.target.value.replace(/\D/g, '');
+        });
+
+        // WALIDACJA FORMULARZA
+        function validateForm() {
+            let isValid = true;
+            const form = document.getElementById('checkoutForm');
+            const inputs = form.querySelectorAll('input[required]');
+
+            inputs.forEach(input => {
+                if (!input.value.trim()) {
+                    input.classList.add('error');
+                    isValid = false;
+                } else {
+                    input.classList.remove('error');
+                }
+            });
+
+            // Walidacja email
+            const email = document.getElementById('email');
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email.value)) {
+                email.classList.add('error');
+                isValid = false;
+            }
+
+            // Walidacja karty
+            const cardNumber = document.getElementById('cardNumber').value.replace(/\s/g, '');
+            if (cardNumber.length < 13 || cardNumber.length > 19) {
+                document.getElementById('cardNumber').classList.add('error');
+                isValid = false;
+            }
+
+            // Walidacja checkboxa
+            const terms = document.getElementById('terms');
+            if (!terms.checked) {
+                alert('Musisz zaakceptować regulamin');
+                isValid = false;
+            }
+
+            return isValid;
+        }
+
+        // OBSŁUGA SUBMITU
+        document.getElementById('checkoutForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            if (!validateForm()) {
+                return;
+            }
+
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.classList.add('loading');
+            submitBtn.disabled = true;
+
+            // Zbieranie danych
+            const formData = {
+                firstName: document.getElementById('firstName').value,
+                lastName: document.getElementById('lastName').value,
+                email: document.getElementById('email').value,
+                cardNumber: document.getElementById('cardNumber').value.replace(/\s/g, ''),
+                cardExpiry: document.getElementById('cardExpiry').value,
+                cardCvc: document.getElementById('cardCvc').value,
+                plan: plan.name,
+                amount: plan.newPrice,
+                marketing: document.getElementById('marketing').checked
+            };
+
+            console.log('Order data:', formData);
+
+            // Symulacja płatności (2 sekundy)
+            setTimeout(() => {
+                // W rzeczywistej implementacji: integracja ze Stripe
+                alert('✅ Płatność zakończona sukcesem!\n\nW pełnej wersji nastąpi integracja ze Stripe i przekierowanie do strony Thank You.');
+                
+                // window.location.href = CHECKOUT_CONFIG.successUrl;
+                
+                submitBtn.classList.remove('loading');
+                submitBtn.disabled = false;
+            }, 2000);
+        });
+
+        // REMOVE ERROR ON INPUT
+        document.querySelectorAll('.form-input').forEach(input => {
+            input.addEventListener('input', function() {
+                this.classList.remove('error');
+            });
+        });
+    </script>
+</body>
+</html>

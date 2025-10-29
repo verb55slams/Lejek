@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Odkryj swój spersonalizowany plan AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 640px;
+            width: 100%;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 40px 60px;
+            text-align: center;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 40px;
+            letter-spacing: -0.5px;
+        }
+
+        .sparkle {
+            display: inline-block;
+            animation: sparkle 2s ease-in-out infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.2) rotate(180deg); }
+        }
+
+        .hero-content {
+            padding: 0 40px 40px;
+            margin-top: -40px;
+            position: relative;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            font-size: 36px;
+            font-weight: 800;
+            color: #1a202c;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: #4a5568;
+            line-height: 1.6;
+            margin-bottom: 32px;
+        }
+
+        .cta-button {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 20px 32px;
+            font-size: 18px;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(102, 126, 234, 0.5);
+        }
+
+        .cta-button:active {
+            transform: translateY(0);
+        }
+
+        .arrow {
+            font-size: 22px;
+            transition: transform 0.3s ease;
+        }
+
+        .cta-button:hover .arrow {
+            transform: translateX(5px);
+        }
+
+        .benefits {
+            display: grid;
+            gap: 16px;
+            margin-top: 32px;
+            padding-top: 32px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 16px;
+            color: #2d3748;
+        }
+
+        .check-icon {
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .time-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(102, 126, 234, 0.1);
+            color: #667eea;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 32px;
+            padding: 24px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+            border-radius: 12px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: #718096;
+            margin-top: 4px;
+        }
+
+        .pulse {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .decorative-circle {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .circle-1 {
+            top: -100px;
+            right: -100px;
+        }
+
+        .circle-2 {
+            bottom: -80px;
+            left: -80px;
+            animation-delay: 1s;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                border-radius: 16px;
+            }
+
+            .header {
+                padding: 30px 20px 50px;
+            }
+
+            .hero-content {
+                padding: 0 20px 30px;
+            }
+
+            .card {
+                padding: 30px 24px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .subtitle {
+                font-size: 16px;
+            }
+
+            .cta-button {
+                font-size: 16px;
+                padding: 18px 24px;
+            }
+
+            .stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .stat-number {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="decorative-circle circle-1"></div>
+            <div class="decorative-circle circle-2"></div>
+            <div class="logo">
+                <span class="sparkle">✨</span> Lernejo AI
+            </div>
+        </div>
+
+        <div class="hero-content">
+            <div class="card">
+                <div class="time-badge">
+                    <span>⏱️</span>
+                    <span>Tylko 2 minuty</span>
+                </div>
+
+                <h1>
+                    Odkryj swój <span class="highlight">spersonalizowany plan nauki AI</span> w mniej niż 2 minuty
+                </h1>
+
+                <p class="subtitle">
+                    Wypełnij krótki quiz i otrzymaj indywidualną ścieżkę rozwoju dopasowaną do Twojego poziomu, celów i dostępnego czasu.
+                </p>
+
+                <button class="cta-button" onclick="startQuiz()">
+                    <span>Rozpocznij quiz</span>
+                    <span class="arrow">→</span>
+                </button>
+
+                <div class="benefits">
+                    <div class="benefit-item">
+                        <div class="check-icon">✓</div>
+                        <span><strong>Bez logowania</strong> - zacznij od razu</span>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="check-icon">✓</div>
+                        <span><strong>100% spersonalizowane</strong> - plan stworzony dla Ciebie</span>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="check-icon">✓</div>
+                        <span><strong>Natychmiastowy wynik</strong> - nie czekasz ani chwili</span>
+                    </div>
+                </div>
+
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-number pulse">12,847</span>
+                        <span class="stat-label">Użytkowników</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">4.9/5</span>
+                        <span class="stat-label">Średnia ocena</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">2 min</span>
+                        <span class="stat-label">Średni czas</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function startQuiz() {
+            // Smooth scroll effect before redirect
+            document.querySelector('.cta-button').style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                // W rzeczywistej implementacji tutaj byłby redirect do quizu
+                alert('🚀 Rozpoczynamy quiz!\n\nW pełnej wersji nastąpi przekierowanie do pierwszego pytania.');
+                // window.location.href = '/quiz-step-1';
+            }, 150);
+        }
+
+        // Animacja licznika użytkowników
+        const counter = document.querySelector('.pulse');
+        let count = 12847;
+        setInterval(() => {
+            count += Math.floor(Math.random() * 3);
+            counter.textContent = count.toLocaleString('pl-PL');
+        }, 5000);
+    </script>
+</body>
+</html>

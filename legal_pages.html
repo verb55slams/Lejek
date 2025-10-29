@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strony Prawne - Quiz Funnel Pro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f7fafc;
+            padding: 20px;
+            line-height: 1.6;
+            color: #2d3748;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 24px;
+            color: white;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 8px;
+            background: white;
+            padding: 8px;
+            border-radius: 16px;
+            margin-bottom: 32px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            overflow-x: auto;
+        }
+
+        .nav-tab {
+            flex: 1;
+            padding: 12px 20px;
+            background: none;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            color: #718096;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            font-size: 14px;
+        }
+
+        .nav-tab.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .nav-tab:hover:not(.active) {
+            background: #f7fafc;
+        }
+
+        .document {
+            background: white;
+            padding: 48px;
+            border-radius: 24px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            display: none;
+        }
+
+        .document.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .doc-title {
+            font-size: 32px;
+            font-weight: 800;
+            color: #1a202c;
+            margin-bottom: 8px;
+        }
+
+        .doc-updated {
+            color: #718096;
+            font-size: 14px;
+            margin-bottom: 32px;
+        }
+
+        .alert {
+            background: rgba(102, 126, 234, 0.1);
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 24px 0;
+            font-size: 14px;
+        }
+
+        .alert-warning {
+            background: rgba(246, 173, 85, 0.1);
+            border-left-color: #f6ad55;
+        }
+
+        .placeholder {
+            background: #fef3c7;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #92400e;
+        }
+
+        h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a202c;
+            margin-top: 40px;
+            margin-bottom: 16px;
+        }
+
+        h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #2d3748;
+            margin-top: 24px;
+            margin-bottom: 12px;
+        }
+
+        p {
+            margin-bottom: 16px;
+            line-height: 1.8;
+        }
+
+        ul, ol {
+            margin: 16px 0;
+            padding-left: 32px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            line-height: 1.8;
+        }
+
+        .section {
+            margin-bottom: 32px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 32px;
+            padding-top: 32px;
+            border-top: 2px solid #e2e8f0;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 14px 24px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #f7fafc;
+            color: #4a5568;
+            border: 2px solid #e2e8f0;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 24px;
+            color: #718096;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .document {
+                padding: 32px 24px;
+            }
+
+            .doc-title {
+                font-size: 24px;
+            }
+
+            h2 {
+                font-size: 20px;
+            }
+
+            .nav-tabs {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">📄 Strony Prawne</div>
+            <div class="subtitle">Gotowe szablony - dostosuj pod swoją firmę</div>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showDoc('terms')">📋 Regulamin</button>
+            <button class="nav-tab" onclick="showDoc('privacy')">🔒 Polityka Prywatności</button>
+            <button class="nav-tab" onclick="showDoc('refund')">💰 Warunki Zwrotu</button>
+            <button class="nav-tab" onclick="showDoc('cookies')">🍪 Cookies</button>
+        </div>
+
+        <!-- REGULAMIN -->
+        <div class="document active" id="terms">
+            <h1 class="doc-title">Regulamin świadczenia usług</h1>
+            <p class="doc-updated">Ostatnia aktualizacja: 1 października 2025</p>
+
+            <div class="alert alert-warning">
+                <strong>⚠️ UWAGA:</strong> To jest szablon. Zamień wszystkie <span class="placeholder">[PLACEHOLDER]</span> na dane Twojej firmy. Zalecamy konsultację z prawnikiem przed publikacją.
+            </div>
+
+            <div class="section">
+                <h2>§1 Definicje</h2>
+                <p>Na potrzeby niniejszego Regulaminu przyjmuje się następujące znaczenie poniższych pojęć:</p>
+                <ol>
+                    <li><strong>Usługodawca</strong> – <span class="placeholder">[NAZWA FIRMY]</span>, prowadząca działalność pod adresem: <span class="placeholder">[ADRES]</span>, NIP: <span class="placeholder">[NIP]</span>, REGON: <span class="placeholder">[REGON]</span></li>
+                    <li><strong>Klient/Użytkownik</strong> – osoba fizyczna, osoba prawna lub jednostka organizacyjna nieposiadająca osobowości prawnej, która korzysta z Usług</li>
+                    <li><strong>Produkt Cyfrowy</strong> – kurs online, szkolenie, materiały edukacyjne dostępne po zakupie</li>
+                    <li><strong>Platforma</strong> – serwis internetowy dostępny pod adresem <span class="placeholder">[URL]</span></li>
+                    <li><strong>Regulamin</strong> – niniejszy dokument określający zasady korzystania z Usług</li>
+                </ol>
+            </div>
+
+            <div class="section">
+                <h2>§2 Postanowienia ogólne</h2>
+                <ol>
+                    <li>Regulamin określa zasady świadczenia usług drogą elektroniczną przez Usługodawcę</li>
+                    <li>Regulamin jest dostępny nieodpłatnie na stronie internetowej Platformy w formie umożliwiającej jego pobranie, utrwalenie i wydrukowanie</li>
+                    <li>Korzystanie z Platformy jest równoznaczne z akceptacją Regulaminu</li>
+                    <li>Do korzystania z Platformy konieczne jest:
+                        <ul>
+                            <li>Urządzenie z dostępem do Internetu</li>
+                            <li>Przeglądarka internetowa (Chrome, Firefox, Safari, Edge)</li>
+                            <li>Aktywny adres email</li>
+                        </ul>
+                    </li>
+                </ol>
+            </div>
+
+            <div class="section">
+                <h2>§3 Zakup Produktu Cyfrowego</h2>
+                <ol>
+                    <li>Zakup następuje poprzez:
+                        <ul>
+                            <li>Wypełnienie quizu na stronie Platformy</li>
+                            <li>Wybór odpowiedniego planu (Starter/Pro/VIP)</li>
+                            <li>Podanie danych kontaktowych i płatniczych</li>
+                            <li>Dokonanie płatności</li>
+                        </ul>
+                    </li>
+                    <li>Płatności realizowane są przez operatora płatności Stripe Inc.</li>
+                    <li>Dostępne formy płatności: karta płatnicza (Visa, Mastercard, American Express)</li>
+                    <li>Po zaksięgowaniu płatności, Klient otrzymuje email z danymi dostępu do Produktu Cyfrowego</li>
+                    <li>Dostęp do Produktu aktywowany jest natychmiast po potwierdzeniu płatności</li>
+                </ol>
+            </div>
+
+            <div class="section">
+                <h2>§4 Subskrypcje i odnowienia</h2>
+                <ol>
+                    <li>Niektóre plany (Pro, VIP) mogą być oferowane jako subskrypcja</li>
+                    <li>Subskrypcja odnawia się automatycznie po upływie okresu rozliczeniowego</li>
+                    <li>Klient może anulować subskrypcję w dowolnym momencie przez:
+                        <ul>
+                            <li>Panel konta na Platformie</li>
+                            <li>Email na adres: <span class="placeholder">[EMAIL WSPARCIA]</span></li>
+                        </ul>
+                    </li>
+                    <li>Anulacja subskrypcji nie skutkuje zwrotem środków za bieżący okres rozliczeniowy</li>
+                    <li>Po anulacji, dostęp do Produktu trwa do końca opłaconego okresu</li>
+                </ol>
+            </div>
+
+            <div class="section">
+                <h2>§5 Prawo odstąpienia od umowy</h2>
+                <ol>
+                    <li>Zgodnie z art. 38 pkt 13 ustawy o prawach konsumenta, prawo odstąpienia od umowy zawartej na odległość nie przysługuje w przypadku dostarczania treści cyfrowych, jeżeli spełnianie świadczenia rozpoczęło się za wyraźną zgodą konsumenta</li>
+                    <li>Przed zakupem, Klient wyraża zgodę na natychmiastowy dostęp do Produktu Cyfrowego, co skutkuje utratą prawa odstąpienia od umowy</li>
+                    <li>Pomimo powyższego, Usługodawca oferuje dobrowolną <strong>14-dniową gwarancję satysfakcji</strong> (patrz §6)</li>
+                </ol>
+            </div>
+
+            <div class="section">
+                <h2>§6 Gwarancja satysfakcji i zwroty</h2>
+                <ol>
+                    <li>Usługodawca oferuje 14-dniową gwarancję satysfakcji od momentu zakupu</li>
+                    <li>W przypadku niezadowolenia, Klient może złożyć wniosek o zwrot środków na adres: <span class="placeholder">[EMAIL ZWROTÓW]</span></li>
+                    <li>Zwrot następuje w ciągu 14 dni roboczych na rachunek bankowy lub kartę, z której dokonano płatności</li>
+                    <li>Prawo do zwrotu nie przysługuje w przypadku:
+                        <ul>
+                            <li>Naruszenia Regulaminu przez Klienta</li>
+                            <li>Udostępnienia danych dostępu osobom trzecim</li>
+                            <li>Pobrania materiałów i jednoczesnego żądania zwrotu (nadużycie)</li>
+                        </ul>
+                    </li>
+                </ol>
+            </div>
+
+            <div class="section">
+                <h2>§7 Prawa autorskie i licencja</h2>
+                <ol>
+                    <li>Wszystkie materiały dostępne w ramach Produktu Cyfrowego są chronione prawem autorskim</li>
+                    <li>Klient nabywa niewyłączną, nieprzenoszalną licencję na użytek osobisty</li>
+                    <li>Zabronione jest:
+                        <ul>
+                            <li>Kopiowanie i rozpowszechnianie materiałów</li>
+                            <li>Udostępnianie danych dostępu osobom trzecim</li>
+                            <li>Odsprzedaż lub sublicencjonowanie</li>
+                            <li>Modyfikowanie materiałów bez zgody Usługodawcy</li>
+                        </ul>
+                    </li>
+                    <li>Naruszenie praw autorskich skutkuje natychmiastowym zablokowaniem dostępu i może prowadzić do kroków prawnych</li>
+                </ol>
+            </div>
+
+            <div class="section">
+                <h2>§8 Odpowiedzialność</h2>
+                <ol>
+                    <li>Usługodawca dokłada wszelkich starań, aby Platforma działała prawidłowo</li>
+                    <li>Usługodawca nie odpowiada za:
+                        <ul>
+                            <li>Problemy techniczne po stronie Klienta (brak internetu, niekompatybilna przeglądarka)</li>
+                            <li>Utratę danych spowodowaną działaniem Klienta</li>
+                            <li>Niemożność osiągnięcia określonych rezultatów (Produkt ma charakter edukacyjny)</li>
+                        </ul>
+                    </li>
+                    <li>Odpowiedzialność Usługodawcy ograniczona jest do wysokości zapłaconej przez Klienta kwoty</li>
+                </ol>
+            </div>
+
+            <div class="section">
+                <h2>§9 Reklamacje</h2>
+                <ol>
+                    <li>Reklamacje można składać:
+                        <ul>
+                            <li>Emailem na: <span class="placeholder">[EMAIL REKLAMACJI]</span></li>
+                            <li>Listownie na adres siedziby Usługodawcy</li>
+                        </ul>
+                    </li>
+                    <li>Reklamacja powinna zawierać:
+                        <ul>
+                            <li>Dane kontaktowe Klienta</li>
+                            <li>Opis problemu</li>
+                            <li>Żądanie (naprawa, zwrot, etc.)</li>
+                        </ul>
+                    </li>
+                    <li>Usługodawca rozpatruje reklamację w ciągu 14 dni roboczych</li>
+                    <li>Odpowiedź wysyłana jest na adres email podany w reklamacji</li>
+                </ol>
+            </div>
+
+            <div class="section">
+                <h2>§10 Postanowienia końcowe</h2>
+                <ol>
+                    <li>Usługodawca zastrzega sobie prawo do zmiany Regulaminu</li>
+                    <li>O zmianach Klienci zostaną poinformowani emailem z 14-dniowym wyprzedzeniem</li>
+                    <li>Kontynuowanie korzystania z Platformy po wejściu w życie zmian oznacza akceptację nowego Regulaminu</li>
+                    <li>W sprawach nieuregulowanych Regulaminem zastosowanie mają przepisy prawa polskiego</li>
+                    <li>Spory rozstrzygane są przez sąd właściwy dla siedziby Usługodawcy</li>
+                </ol>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-secondary" onclick="downloadDoc('regulamin')">📥 Pobierz PDF</button>
+                <button class="btn btn-primary" onclick="copyDoc('terms')">📋 Kopiuj do schowka</button>
+            </div>
+        </div>
+
+        <!-- POLITYKA PRYWATNOŚCI -->
+        <div class="document" id="privacy">
+            <h1 class="doc-title">Polityka Prywatności</h1>
+            <p class="doc-updated">Ostatnia aktualizacja: 1 października 2025</p>
+
+            <div class="alert alert-warning">
+                <strong>⚠️ UWAGA:</strong> Dokument zgodny z RODO. Zamień <span class="placeholder">[PLACEHOLDER]</span> na dane Twojej firmy.
+            </div>
+
+            <div class="section">
+                <h2>1. Administrator danych osobowych</h2>
+                <p>Administratorem Twoich danych osobowych jest:</p>
+                <p><strong><span class="placeholder">[NAZWA FIRMY]</span></strong><br>
+                Adres: <span class="placeholder">[ADRES]</span><br>
+                NIP: <span class="placeholder">[NIP]</span><br>
+                Email: <span class="placeholder">[EMAIL KONTAKTOWY]</span></p>
+            </div>
+
+            <div class="section">
+                <h2>2. Jakie dane zbieramy?</h2>
+                <p>Zbieramy następujące kategorie danych osobowych:</p>
+                
+                <h3>2.1 Dane podane przez Ciebie:</h3>
+                <ul>
+                    <li><strong>Podczas rejestracji/zakupu:</strong> imię, adres email, numer telefonu (opcjonalnie)</li>
+                    <li><strong>Podczas wypełniania quizu:</strong> odpowiedzi na pytania (cele, poziom zaawansowania, preferencje)</li>
+                    <li><strong>Dane płatnicze:</strong> przetwarzane przez Stripe (my NIE przechowujemy danych karty)</li>
+                </ul>
+
+                <h3>2.2 Dane zbierane automatycznie:</h3>
+                <ul>
+                    <li><strong>Dane techniczne:</strong> adres IP, typ przeglądarki, system operacyjny, rozdzielczość ekranu</li>
+                    <li><strong>Dane behawioralne:</strong> odwiedzone strony, czas spędzony, kliknięcia (Google Analytics, Facebook Pixel)</li>
+                    <li><strong>Cookies:</strong> pliki wykorzystywane do analizy i remarketingu (patrz Polityka Cookies)</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>3. W jakim celu przetwarzamy dane?</h2>
+                
+                <table style="width: 100%; border-collapse: collapse; margin: 16px 0;">
+                    <thead>
+                        <tr style="background: #f7fafc;">
+                            <th style="padding: 12px; text-align: left; border: 1px solid #e2e8f0;">Cel</th>
+                            <th style="padding: 12px; text-align: left; border: 1px solid #e2e8f0;">Podstawa prawna</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="padding: 12px; border: 1px solid #e2e8f0;">Realizacja umowy (dostęp do produktu)</td>
+                            <td style="padding: 12px; border: 1px solid #e2e8f0;">Art. 6 ust. 1 lit. b RODO</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 12px; border: 1px solid #e2e8f0;">Wystawienie faktury</td>
+                            <td style="padding: 12px; border: 1px solid #e2e8f0;">Art. 6 ust. 1 lit. c RODO (obowiązek prawny)</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 12px; border: 1px solid #e2e8f0;">Marketing (newsletter, oferty)</td>
+                            <td style="padding: 12px; border: 1px solid #e2e8f0;">Art. 6 ust. 1 lit. a RODO (zgoda)</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 12px; border: 1px solid #e2e8f0;">Analityka i remarketing</td>
+                            <td style="padding: 12px; border: 1px solid #e2e8f0;">Art. 6 ust. 1 lit. f RODO (uzasadniony interes)</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 12px; border: 1px solid #e2e8f0;">Dochodzenie roszczeń</td>
+                            <td style="padding: 12px; border: 1px solid #e2e8f0;">Art. 6 ust. 1 lit. f RODO (uzasadniony interes)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="section">
+                <h2>4. Komu udostępniamy dane?</h2>
+                <p>Twoje dane mogą być przekazywane następującym podmiotom:</p>
+                <ul>
+                    <li><strong>Stripe</strong> – procesor płatności (USA, standardowe klauzule umowne UE)</li>
+                    <li><strong>Google Analytics</strong> – analityka ruchu</li>
+                    <li><strong>Facebook</strong> – remarketing (Meta Ireland Ltd.)</li>
+                    <li><strong>MailerLite/ConvertKit</strong> – dostawca email marketingu</li>
+                    <li><strong>Airtable</strong> – system CRM</li>
+                    <li><strong>Organy państwowe</strong> – tylko w przypadku obowiązku prawnego</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>5. Jak długo przechowujemy dane?</h2>
+                <ul>
+                    <li><strong>Dane zamówienia:</strong> 5 lat (obowiązek podatkowy)</li>
+                    <li><strong>Dane marketingowe:</strong> do momentu cofnięcia zgody</li>
+                    <li><strong>Dane analityczne:</strong> 26 miesięcy (Google Analytics)</li>
+                    <li><strong>Logi serwera:</strong> 30 dni</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>6. Twoje prawa</h2>
+                <p>Zgodnie z RODO przysługują Ci następujące prawa:</p>
+                
+                <h3>Prawo dostępu (art. 15 RODO)</h3>
+                <p>Możesz uzyskać informacje o przetwarzanych danych i kopię danych</p>
+
+                <h3>Prawo do sprostowania (art. 16 RODO)</h3>
+                <p>Możesz poprawić nieprawidłowe lub uzupełnić niekompletne dane</p>
+
+                <h3>Prawo do usunięcia (art. 17 RODO)</h3>
+                <p>Możesz zażądać usunięcia danych (z wyjątkami prawnymi)</p>
+
+                <h3>Prawo do ograniczenia przetwarzania (art. 18 RODO)</h3>
+                <p>Możesz zażądać wstrzymania przetwarzania w określonych sytuacjach</p>
+
+                <h3>Prawo do przenoszenia danych (art. 20 RODO)</h3>
+                <p>Możesz otrzymać dane w formacie umożliwiającym przeniesienie do innego administratora</p>
+
+                <h3>Prawo do sprzeciwu (art. 21 RODO)</h3>
+                <p>Możesz wnieść sprzeciw wobec przetwarzania danych w celach marketingowych</p>
+
+                <h3>Prawo do cofnięcia zgody</h3>
+                <p>Możesz w dowolnym momencie cofnąć zgodę na przetwarzanie danych</p>
+
+                <p><strong>Aby skorzystać z praw, napisz na:</strong> <span class="placeholder">[EMAIL RODO]</span></p>
+            </div>
+
+            <div class="section">
+                <h2>7. Prawo wniesienia skargi</h2>
+                <p>Jeśli uważasz, że przetwarzanie Twoich danych narusza RODO, możesz wnieść skargę do organu nadzorczego:</p>
+                <p><strong>Urząd Ochrony Danych Osobowych</strong><br>
+                ul. Stawki 2, 00-193 Warszawa<br>
+                Telefon: 22 531 03 00<br>
+                Email: kancelaria@uodo.gov.pl</p>
+            </div>
+
+            <div class="section">
+                <h2>8. Bezpieczeństwo danych</h2>
+                <p>Stosujemy następujące środki bezpieczeństwa:</p>
+                <ul>
+                    <li>Szyfrowanie połączenia SSL/TLS</li>
+                    <li>Bezpieczne przechowywanie haseł (hashing)</li>
+                    <li>Regularne backupy</li>
+                    <li>Ograniczony dostęp do danych (need-to-know basis)</li>
+                    <li>Monitoring bezpieczeństwa</li>
+                </ul>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-secondary" onclick="downloadDoc('polityka-prywatnosci')">📥 Pobierz PDF</button>
+                <button class="btn btn-primary" onclick="copyDoc('privacy')">📋 Kopiuj do schowka</button>
+            </div>
+        </div>
+
+        <!-- WARUNKI ZWROTU -->
+        <div class="document" id="refund">
+            <h1 class="doc-title">Warunki zwrotu i reklamacji</h1>
+            <p class="doc-updated">Ostatnia aktualizacja: 1 października 2025</p>
+
+            <div class="alert">
+                <strong>💡 Gwarancja satysfakcji:</strong> Oferujemy 14-dniową gwarancję satysfakcji dla wszystkich naszych produktów.
+            </div>
+
+            <div class="section">
+                <h2>1. Polityka zwrotów</h2>
+                
+                <h3>1.1 Warunki zwrotu</h3>
+                <p>Zwrot środków jest możliwy w ciągu <strong>14 dni</strong> od daty zakupu, jeśli:</p>
+                <ul>
+                    <li>Produkt nie spełnia Twoich oczekiwań</li>
+                    <li>Napotkałeś problemy techniczne, których nie udało się rozwiązać</li>
+                    <li>Z jakiegokolwiek innego powodu nie jesteś zadowolony</li>
+                </ul>
+
+                <h3>1.2 Jak złożyć wniosek o zwrot?</h3>
+                <ol>
+                    <li>Wyślij email na adres: <span class="placeholder">[EMAIL ZWROTÓW]</span></li>
+                    <li>W temacie wpisz: "Wniosek o zwrot - [Numer zamówienia]"</li>
+                    <li>Podaj:
+                        <ul>
+                            

@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Templates - Quiz Funnel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f7fafc;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .title {
+            font-size: 32px;
+            font-weight: 800;
+            color: #1a202c;
+            margin-bottom: 16px;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: #718096;
+        }
+
+        .templates-grid {
+            display: grid;
+            gap: 32px;
+        }
+
+        .template-card {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .template-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .template-info {
+            flex: 1;
+        }
+
+        .template-name {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 8px;
+        }
+
+        .template-meta {
+            display: flex;
+            gap: 16px;
+            font-size: 14px;
+            color: #718096;
+        }
+
+        .copy-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .copy-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .config-section {
+            background: #f7fafc;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+        }
+
+        .config-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        .config-code {
+            background: #1a202c;
+            color: #48bb78;
+            padding: 16px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .email-preview {
+            background: #ffffff;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 32px;
+            margin-top: 20px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .badge-welcome {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            color: white;
+        }
+
+        .badge-onboarding {
+            background: linear-gradient(135deg, #4299e1 0%, #3182ce 100%);
+            color: white;
+        }
+
+        .badge-abandoned {
+            background: linear-gradient(135deg, #f56565 0%, #c53030 100%);
+            color: white;
+        }
+
+        .badge-reminder {
+            background: linear-gradient(135deg, #ed8936 0%, #dd6b20 100%);
+            color: white;
+        }
+
+        /* EMAIL STYLES - WILL BE INLINE IN PRODUCTION */
+        .email-container {
+            max-width: 600px;
+            margin: 0 auto;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        .email-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 32px;
+            text-align: center;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .email-logo {
+            font-size: 32px;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 8px;
+        }
+
+        .email-body {
+            background: white;
+            padding: 40px 32px;
+        }
+
+        .email-title {
+            font-size: 28px;
+            font-weight: 800;
+            color: #1a202c;
+            margin-bottom: 16px;
+            line-height: 1.3;
+        }
+
+        .email-text {
+            font-size: 16px;
+            color: #4a5568;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .email-cta {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 16px 32px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 700;
+            margin: 24px 0;
+        }
+
+        .email-credentials {
+            background: #f7fafc;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 24px 0;
+        }
+
+        .email-footer {
+            background: #f7fafc;
+            padding: 32px;
+            text-align: center;
+            font-size: 14px;
+            color: #718096;
+            border-radius: 0 0 12px 12px;
+        }
+
+        .divider {
+            height: 1px;
+            background: #e2e8f0;
+            margin: 24px 0;
+        }
+
+        @media (max-width: 768px) {
+            .template-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="title">📧 Email Templates - Automatyczna Sekwencja</h1>
+            <p class="subtitle">5 gotowych szablonów email do wdrożenia w MailerLite, ConvertKit lub innym ESP</p>
+        </div>
+
+        <div class="templates-grid">
+            
+            <!-- EMAIL 1: WELCOME -->
+            <div class="template-card">
+                <div class="template-header">
+                    <div class="template-info">
+                        <div class="template-name">
+                            <span class="badge badge-welcome">EMAIL #1</span>
+                            Email Powitalny (Welcome)
+                        </div>
+                        <div class="template-meta">
+                            <span>📤 Wysyłka: Natychmiast po zakupie</span>
+                            <span>🎯 Cel: Dostęp + Quick Win</span>
+                        </div>
+                    </div>
+                    <button class="copy-btn" onclick="copyEmail('email1')">📋 Kopiuj HTML</button>
+                </div>
+
+                <div class="config-section">
+                    <div class="config-title">🔧 Zmienne do personalizacji:</div>
+                    <div class="config-code">{imię} - imię użytkownika
+{email} - email logowania
+{hasło} - tymczasowe hasło
+{link_platformy} - link do logowania
+{nazwa_planu} - wybrany plan</div>
+                </div>
+
+                <div class="email-preview" id="email1">
+                    <div class="email-container">
+                        <div class="email-header">
+                            <div class="email-logo">✨ Demo Lejek</div>
+                        </div>
+                        <div class="email-body">
+                            <h2 class="email-title">Witaj {imię}! 🎉<br>Twój dostęp jest już aktywny</h2>
+                            
+                            <p class="email-text">
+                                <strong>Gratulacje!</strong> Właśnie dołączyłeś do grona osób, które poważnie podchodzą do swojej wolności finansowej.
+                            </p>
+
+                            <p class="email-text">
+                                Twój plan <strong>{nazwa_planu}</strong> został aktywowany i możesz zacząć już teraz. Oto Twoje dane dostępu:
+                            </p>
+
+                            <div class="email-credentials">
+                                <p style="margin-bottom: 8px;"><strong>📧 Email:</strong> {email}</p>
+                                <p style="margin-bottom: 8px;"><strong>🔐 Hasło:</strong> {hasło}</p>
+                                <p style="margin-top: 16px; font-size: 13px; color: #718096;">
+                                    💡 Hasło możesz zmienić w ustawieniach profilu po pierwszym logowaniu
+                                </p>
+                            </div>
+
+                            <div style="text-align: center;">
+                                <a href="{link_platformy}" class="email-cta">
+                                    🚀 Zaloguj się i zacznij teraz
+                                </a>
+                            </div>
+
+                            <div class="divider"></div>
+
+                            <h3 style="font-size: 20px; margin-bottom: 16px;">🎯 Twój Quick Start (pierwsze 24h):</h3>
+                            
+                            <p class="email-text">
+                                <strong>Krok 1:</strong> Obejrzyj 5-minutowe intro video<br>
+                                <strong>Krok 2:</strong> Pobierz starter pack (szablony + checklist)<br>
+                                <strong>Krok 3:</strong> Dołącz do społeczności Discord<br>
+                                <strong>Krok 4:</strong> Ukończ pierwszą lekcję
+                            </p>
+
+                            <p class="email-text" style="margin-top: 24px;">
+                                <strong>Pamiętaj:</strong> Osoby, które rozpoczynają w pierwszych 24h, osiągają efekty średnio 3x szybciej! ⚡
+                            </p>
+
+                            <p class="email-text">
+                                Do zobaczenia w platformie!<br>
+                                <strong>Zespół Demo Lejek</strong>
+                            </p>
+
+                            <p class="email-text" style="margin-top: 32px; font-size: 14px; color: #718096;">
+                                P.S. Masz pytania? Odpiszna tego maila lub napisz na pomoc@demolejek.pl
+                            </p>
+                        </div>
+                        <div class="email-footer">
+                            Demo Lejek - Plan Wolności Finansowej<br>
+                            <a href="#" style="color: #667eea; text-decoration: none;">Odsubskrybuj</a> | 
+                            <a href="#" style="color: #667eea; text-decoration: none;">Zarządzaj preferencjami</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EMAIL 2: ONBOARDING DAY 1 -->
+            <div class="template-card">
+                <div class="template-header">
+                    <div class="template-info">
+                        <div class="template-name">
+                            <span class="badge badge-onboarding">EMAIL #2</span>
+                            Onboarding - Dzień 1
+                        </div>
+                        <div class="template-meta">
+                            <span>📤 Wysyłka: 24h po zakupie</span>
+                            <span>🎯 Cel: Engagement + Pierwsze kroki</span>
+                        </div>
+                    </div>
+                    <button class="copy-btn" onclick="copyEmail('email2')">📋 Kopiuj HTML</button>
+                </div>
+
+                <div class="config-section">
+                    <div class="config-title">🔧 Zmienne do personalizacji:</div>
+                    <div class="config-code">{imię} - imię użytkownika
+{moduł_1} - link do pierwszego modułu
+{bonus_pdf} - link do bonusowego PDF
+{community} - link do Discord/społeczności</div>
+                </div>
+
+                <div class="email-preview" id="email2">
+                    <div class="email-container">
+                        <div class="email-header">
+                            <div class="email-logo">✨ Demo Lejek</div>
+                        </div>
+                        <div class="email-body">
+                            <h2 class="email-title">Dzień 1: Zaczynamy! 🚀</h2>
+                            
+                            <p class="email-text">
+                                Cześć {imię}!
+                            </p>
+
+                            <p class="email-text">
+                                Minęła pierwsza doba od Twojego startu. Czy już zalogowałeś się do platformy? 
+                            </p>
+
+                            <p class="email-text">
+                                Jeśli jeszcze nie - to idealna chwila! Przygotowaliśmy dla Ciebie <strong>ścieżkę "Quick Win"</strong>, która pozwoli Ci zobaczyć pierwsze efekty już w tym tygodniu.
+                            </p>
+
+                            <div style="background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%); padding: 24px; border-radius: 12px; margin: 24px 0;">
+                                <h3 style="font-size: 18px; margin-bottom: 12px;">💡 Zadanie na dziś (15 minut):</h3>
+                                <p style="font-size: 16px; line-height: 1.6; color: #2d3748;">
+                                    Obejrzyj <strong>Moduł 1: Fundamenty</strong> i pobierz starter pack. To wszystko, czego potrzebujesz aby ruszyć z miejsca!
+                                </p>
+                            </div>
+
+                            <div style="text-align: center;">
+                                <a href="{moduł_1}" class="email-cta">
+                                    📚 Zacznij Moduł 1
+                                </a>
+                            </div>
+
+                            <div class="divider"></div>
+
+                            <h3 style="font-size: 20px; margin-bottom: 16px;">🎁 Bonus dla Ciebie:</h3>
+                            
+                            <p class="email-text">
+                                Przygotowaliśmy <strong>50-stronicowy e-book</strong> z case studies i sprawdzonymi strategiami. Możesz go pobrać już teraz:
+                            </p>
+
+                            <p style="text-align: center; margin: 20px 0;">
+                                <a href="{bonus_pdf}" style="color: #667eea; font-weight: 700; font-size: 16px;">
+                                    📥 Pobierz e-book (PDF)
+                                </a>
+                            </p>
+
+                            <p class="email-text">
+                                Do jutra!<br>
+                                <strong>Zespół Demo Lejek</strong>
+                            </p>
+
+                            <p class="email-text" style="margin-top: 32px; font-size: 14px; color: #718096;">
+                                P.S. Dołącz do naszej społeczności na Discord - znajdziesz tam wsparcie i dodatkowe materiały → <a href="{community}" style="color: #667eea;">Dołącz teraz</a>
+                            </p>
+                        </div>
+                        <div class="email-footer">
+                            Demo Lejek - Plan Wolności Finansowej<br>
+                            <a href="#" style="color: #667eea; text-decoration: none;">Odsubskrybuj</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EMAIL 3: ONBOARDING DAY 3 -->
+            <div class="template-card">
+                <div class="template-header">
+                    <div class="template-info">
+                        <div class="template-name">
+                            <span class="badge badge-onboarding">EMAIL #3</span>
+                            Onboarding - Dzień 3
+                        </div>
+                        <div class="template-meta">
+                            <span>📤 Wysyłka: 72h po zakupie</span>
+                            <span>🎯 Cel: Momentum + Challenge</span>
+                        </div>
+                    </div>
+                    <button class="copy-btn" onclick="copyEmail('email3')">📋 Kopiuj HTML</button>
+                </div>
+
+                <div class="email-preview" id="email3">
+                    <div class="email-container">
+                        <div class="email-header">
+                            <div class="email-logo">✨ Demo Lejek</div>
+                        </div>
+                        <div class="email-body">
+                            <h2 class="email-title">Wyzwanie 7-dniowe! 💪</h2>
+                            
+                            <p class="email-text">
+                                Cześć {imię}!
+                            </p>
+
+                            <p class="email-text">
+                                Minęły już 3 dni od startu. Mam dla Ciebie <strong>7-dniowe wyzwanie</strong>, które pomoże Ci zbudować solidne fundamenty.
+                            </p>
+
+                            <div style="background: white; border: 2px solid #667eea; padding: 24px; border-radius: 12px; margin: 24px 0;">
+                                <h3 style="font-size: 20px; margin-bottom: 16px; color: #667eea;">🎯 7-Day Challenge:</h3>
+                                
+                                <p style="font-size: 15px; line-height: 1.8; color: #2d3748;">
+                                    <strong>Dzień 1-2:</strong> Ukończ Moduł 1 i 2<br>
+                                    <strong>Dzień 3-4:</strong> Zastosuj pierwszą strategię<br>
+                                    <strong>Dzień 5-6:</strong> Przeanalizuj wyniki<br>
+                                    <strong>Dzień 7:</strong> Udostępnij swoje efekty w społeczności
+                                </p>
+                            </div>
+
+                            <p class="email-text">
+                                <strong>Nagroda za ukończenie?</strong><br>
+                                Osoby, które ukończą wyzwanie, otrzymają dostęp do <strong>ekskluzywnego webinaru</strong> z zaawansowanymi technikami (wartość 297 zł) 🎁
+                            </p>
+
+                            <div style="text-align: center;">
+                                <a href="{link_platformy}" class="email-cta">
+                                    🔥 Przyjmuję wyzwanie!
+                                </a>
+                            </div>
+
+                            <p class="email-text" style="margin-top: 32px;">
+                                Trzymam za Ciebie kciuki!<br>
+                                <strong>Zespół Demo Lejek</strong>
+                            </p>
+                        </div>
+                        <div class="email-footer">
+                            Demo Lejek - Plan Wolności Finansowej<br>
+                            <a href="#" style="color: #667eea; text-decoration: none;">Odsubskrybuj</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EMAIL 4: CHECK-IN DAY 7 -->
+            <div class="template-card">
+                <div class="template-header">
+                    <div class="template-info">
+                        <div class="template-name">
+                            <span class="badge badge-onboarding">EMAIL #4</span>
+                            Check-in - Tydzień 1
+                        </div>
+                        <div class="template-meta">
+                            <span>📤 Wysyłka: 7 dni po zakupie</span>
+                            <span>🎯 Cel: Feedback + Re-engagement</span>
+                        </div>
+                    </div>
+                    <button class="copy-btn" onclick="copyEmail('email4')">📋 Kopiuj HTML</button>
+                </div>
+
+                <div class="email-preview" id="email4">
+                    <div class="email-container">
+                        <div class="email-header">
+                            <div class="email-logo">✨ Demo Lejek</div>
+                        </div>
+                        <div class="email-body">
+                            <h2 class="email-title">Minął tydzień - jak Ci idzie? 📊</h2>
+                            
+                            <p class="email-text">
+                                Cześć {imię}!
+                            </p>
+
+                            <p class="email-text">
+                                Właśnie minął pierwszy tydzień Twojej przygody z Demo Lejek. Jak się czujesz? Jakie są Twoje pierwsze efekty?
+                            </p>
+
+                            <p class="email-text">
+                                <strong>Odpowiedz na 3 szybkie pytania</strong> (zajmie to 30 sekund), a my lepiej dostosujemy treści do Twoich potrzeb:
+                            </p>
+
+                            <div style="background: #f7fafc; padding: 20px; border-radius: 12px; margin: 24px 0;">
+                                <p style="font-size: 16px; margin-bottom: 12px;"><strong>1.</strong> Czy ukończyłeś już pierwszy moduł?</p>
+                                <p style="margin-bottom: 16px;">
+                                    <a href="#" style="color: #48bb78; margin-right: 16px;">✅ Tak</a>
+                                    <a href="#" style="color: #f56565;">❌ Nie</a>
+                                </p>
+
+                                <p style="font-size: 16px; margin-bottom: 12px;"><strong>2.</strong> Jakie jest Twoje największe wyzwanie?</p>
+                                <p style="margin-bottom: 16px;">
+                                    <a href="#" style="color: #667eea; display: block; margin: 4px 0;">• Brak czasu</a>
+                                    <a href="#" style="color: #667eea; display: block; margin: 4px 0;">• Za dużo informacji</a>
+                                    <a href="#" style="color: #667eea; display: block; margin: 4px 0;">• Brak motywacji</a>
+                                </p>
+
+                                <p style="font-size: 16px; margin-bottom: 12px;"><strong>3.</strong> Czego potrzebujesz od nas?</p>
+                                <p>
+                                    <a href="mailto:pomoc@demolejek.pl" style="color: #667eea;">📧 Napisz do nas</a>
+                                </p>
+                            </div>
+
+                            <p class="email-text">
+                                <strong>Przypomnienie:</strong> Masz jeszcze dostęp przez <strong>{pozostałe_dni} dni</strong> - wykorzystaj ten czas maksymalnie!
+                            </p>
+
+                            <div style="text-align: center;">
+                                <a href="{link_platformy}" class="email-cta">
+                                    🚀 Wracam do nauki
+                                </a>
+                            </div>
+
+                            <p class="email-text" style="margin-top: 32px;">
+                                Jesteśmy z Tobą!<br>
+                                <strong>Zespół Demo Lejek</strong>
+                            </p>
+                        </div>
+                        <div class="email-footer">
+                            Demo Lejek - Plan Wolności Finansowej<br>
+                            <a href="#" style="color: #667eea; text-decoration: none;">Odsubskrybuj</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EMAIL 5: ABANDONED CART -->
+            <div class="template-card">
+                <div class="template-header">
+                    <div class="template-info">
+                        <div class="template-name">
+                            <span class="badge badge-abandoned">EMAIL #5</span>
+                            Abandoned Cart (Porzucony koszyk)
+                        </div>
+                        <div class="template-meta">
+                            <span>📤 Wysyłka: 24h po quizie bez zakupu</span>
+                            <span>🎯 Cel: Recovery + Extra zniżka</span>
+                        </div>
+                    </div>
+                    <button class="copy-btn" onclick="copyEmail('email5')">📋 Kopiuj HTML</button>
+                </div>
+
+                <div class="email-preview" id="email5">
+                    <div class="email-container">
+                        <div class="email-header">
+                            <div class="email-logo">✨ Demo Lejek</div>
+                        </div>
+                        <div class="email-body">
+                            <h2 class="email-title">{imię}, Twój plan czeka! ⏰</h2>
+                            
+                            <p class="email-text">
+                                Hej!
+                            </p>
+
+                            <p class="email-text">
+                                Wczoraj stworzyliśmy dla Ciebie spersonalizowany <strong>Plan Wolności Finansowej</strong>, ale zauważyłem, że nie dokończyłeś zamówienia.
+                            </p>
+
+                            <p class="email-text">
+                                Rozumiem - czasem trzeba się zastanowić. Dlatego chcę Ci zaoferować <strong>dodatkową zniżkę 20%</strong>, która jest ważna tylko przez najbliższe 24 godziny.
+                            </p>
+
+                            <div style="background: linear-gradient(135deg, #f56565 0%, #c53030 100%); padding: 32px; border-radius: 12px; margin: 24px 0; text-align: center; color: white;">
+                                <p style="font-size: 16px; margin-bottom: 8px;">TWÓJ SPECJALNY KOD:</p>
+                                <p style="font-size: 32px; font-weight: 800; letter-spacing: 2px; margin-bottom: 16px;">SAVE20</p>
+                                <p style="font-size: 14px; opacity: 0.9;">Dodatkowe 20% zniżki | Ważne 24h</p>
+                            </div>
+
+                            <p class="email-text">
+                                <strong>Dlaczego warto zacząć dziś?</strong>
+                            </p>
+
+                            <p class="email-text">
+                                ✅ Każdy dzień zwłoki to stracone możliwości<br>
+                                ✅ Średnio osoby, które zaczynają od razu, osiągają efekty 3x szybciej<br>
+                                ✅ Gwarancja zwrotu pieniędzy przez 14 dni - zero ryzyka<br>
+                                ✅ Dołączysz do 1847+ osób, które już działają
+                            </p>
+
+                            <div style="text-align: center;">
+                                <a href="{link_oferty}?coupon=SAVE20" class="email-cta">
+                                    🔥 Odbierz 20% zniżki
+                                </a>
+                            </div>
+
+                            <p class="email-text" style="margin-top: 32px;">
+                                Masz pytania? Odpiszna tego maila - chętnie odpowiem!
+                            </p>
+
+                            <p class="email-text">
+                                Do zobaczenia,<br>
+                                <strong>Zespół Demo Lejek</strong>
+                            </p>
+
+                            <p class="email-text" style="margin-top: 32px; font-size: 14px; color: #718096;">
+                                P.S. Ta oferta wygasa za dokładnie 24 godziny. Nie przegap okazji! ⏰
+                            </p>
+                        </div>
+                        <div class="email-footer">
+                            Demo Lejek - Plan Wolności Finansowej<br>
+                            <a href="#" style="color: #667eea; text-decoration: none;">Odsubskrybuj</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function copyEmail(emailId) {
+            const emailContent = document.getElementById(emailId).innerHTML;
+            
+            // Stwórz tymczasowy element
+            const temp = document.createElement('textarea');
+            temp.value = email

@@ -1,0 +1,1079 @@
+            document.getElementById('previewPlan1Name').textContent = document.getElementById('plan1Name').value;
+            document.getElementById('previewPlan1Price').textContent = document.getElementById('plan1NewPrice').value + ' zł';
+            document.getElementById('previewPlan1Duration').textContent = document.getElementById('plan1Duration').value;
+            
+            document.getElementById('previewPlan2Name').textContent = document.getElementById('plan2Name').value;
+            document.getElementById('previewPlan2Price').textContent = document.getElementById('plan2NewPrice').value + ' zł';
+            document.getElementById('previewPlan2Duration').textContent = document.getElementById('plan2Duration').value;
+            
+            document.getElementById('previewPlan3Name').textContent = document.getElementById('plan3Name').value;
+            document.getElementById('previewPlan3Price').textContent = document.getElementById('plan3NewPrice').value + ' zł';
+            document.getElementById('previewPlan3Duration').textContent = document.getElementById('plan3Duration').value;
+        }
+
+        function updateColors() {
+            const primary = document.getElementById('primaryColor').value;
+            const secondary = document.getElementById('secondaryColor').value;
+            
+            document.getElementById('primaryColorHex').value = primary;
+            document.getElementById('secondaryColorHex').value = secondary;
+            
+            // Update preview colors
+            document.getElementById('previewButton').style.background = `linear-gradient(135deg, ${primary} 0%, ${secondary} 100%)`;
+            document.getElementById('previewPlan2Border').style.borderColor = primary;
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.form-section').forEach(s => s.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tabName).classList.add('active');
+        }
+
+        function switchPreview(previewName) {
+            document.querySelectorAll('.preview-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.preview-demo').forEach(d => d.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById('preview-' + previewName).classList.add('active');
+        }
+
+        function addTestimonial() {
+            const list = document.getElementById('testimonialsList');
+            const item = document.createElement('div');
+            item.className = 'item';
+            item.innerHTML = `
+                <div>
+                    <input type="text" class="form-input" placeholder="Imię (np. Jan K., 35)" style="margin-bottom: 4px;">
+                    <input type="text" class="form-input" placeholder="Treść opinii">
+                </div>
+                <button class="remove-btn" onclick="this.parentElement.remove()">✕</button>
+            `;
+            list.appendChild(item);
+        }
+
+        function addBonus() {
+            const list = document.getElementById('bonusesList');
+            const item = document.createElement('div');
+            item.className = 'item';
+            item.innerHTML = `
+                <div>
+                    <input type="text" class="form-input" placeholder="Nazwa bonusu" style="margin-bottom: 4px;">
+                    <input type="text" class="form-input" placeholder="Wartość (np. 97 zł)">
+                </div>
+                <button class="remove-btn" onclick="this.parentElement.remove()">✕</button>
+            `;
+            list.appendChild(item);
+        }
+
+        function resetForm() {
+            if (confirm('Czy na pewno chcesz zresetować wszystkie ustawienia?')) {
+                location.reload();
+            }
+        }
+
+        function generateFunnel() {
+            // Zbierz wszystkie dane
+            const config = {
+                brand: {
+                    name: document.getElementById('brandName').value,
+                    industry: document.getElementById('industry').value,
+                    promise: document.getElementById('mainPromise').value,
+                    supportEmail: document.getElementById('supportEmail').value,
+                    supportPhone: document.getElementById('supportPhone').value,
+                    platformUrl: document.getElementById('platformUrl').value
+                },
+                design: {
+                    primaryColor: document.getElementById('primaryColor').value,
+                    secondaryColor: document.getElementById('secondaryColor').value,
+                    totalUsers: document.getElementById('totalUsers').value,
+                    rating: document.getElementById('rating').value,
+                    countdownTime: document.getElementById('countdownTime').value
+                },
+                pricing: {
+                    plan1: {
+                        name: document.getElementById('plan1Name').value,
+                        duration: document.getElementById('plan1Duration').value,
+                        oldPrice: document.getElementById('plan1OldPrice').value,
+                        newPrice: document.getElementById('plan1NewPrice').value
+                    },
+                    plan2: {
+                        name: document.getElementById('plan2Name').value,
+                        duration: document.getElementById('plan2Duration').value,
+                        oldPrice: document.getElementById('plan2OldPrice').value,
+                        newPrice: document.getElementById('plan2NewPrice').value
+                    },
+                    plan3: {
+                        name: document.getElementById('plan3Name').value,
+                        duration: document.getElementById('plan3Duration').value,
+                        oldPrice: document.getElementById('plan3OldPrice').value,
+                        newPrice: document.getElementById('plan3NewPrice').value
+                    },
+                    stripeKey: document.getElementById('stripeKey').value
+                },
+                content: {
+                    landingHeadline: document.getElementById('landingHeadline').value,
+                    landingSubtitle: document.getElementById('landingSubtitle').value,
+                    testimonials: [],
+                    bonuses: []
+                }
+            };
+
+            // Zbierz opinie
+            document.querySelectorAll('#testimonialsList .item').forEach(item => {
+                const inputs = item.querySelectorAll('input');
+                if (inputs[0].value && inputs[1].value) {
+                    config.content.testimonials.push({
+                        name: inputs[0].value,
+                        text: inputs[1].value
+                    });
+                }
+            });
+
+            // Zbierz bonusy
+            document.querySelectorAll('#bonusesList .item').forEach(item => {
+                const inputs = item.querySelectorAll('input');
+                if (inputs[0].value && inputs[1].value) {
+                    config.content.bonuses.push({
+                        name: inputs[0].value,
+                        value: inputs[1].value
+                    });
+                }
+            });
+
+            // Walidacja
+            if (!config.brand.name || !config.brand.industry) {
+                alert('⚠️ Wypełnij wszystkie wymagane pola w zakładce "Podstawy"!');
+                return;
+            }
+
+            // Generuj konfigurację
+            const configJS = generateConfigFile(config);
+            
+            // Pokaż modal z instrukcjami
+            showDownloadModal(config, configJS);
+        }
+
+        function generateConfigFile(config) {
+            return `// ============================================
+// QUIZ FUNNEL PRO - KONFIGURACJA
+// Wygenerowano: ${new Date().toLocaleString('pl-PL')}
+// ============================================
+
+const FUNNEL_CONFIG = {
+    // PODSTAWOWE DANE
+    brandName: "${config.brand.name}",
+    industry: "${config.brand.industry}",
+    mainPromise: "${config.brand.promise}",
+    
+    // KONTAKT
+    supportEmail: "${config.brand.supportEmail}",
+    supportPhone: "${config.brand.supportPhone}",
+    platformUrl: "${config.brand.platformUrl}",
+    
+    // DESIGN
+    colors: {
+        primary: "${config.design.primaryColor}",
+        secondary: "${config.design.secondaryColor}"
+    },
+    
+    // STATYSTYKI
+    stats: {
+        totalUsers: ${config.design.totalUsers},
+        rating: "${config.design.rating}",
+        countdownMinutes: ${config.design.countdownTime}
+    },
+    
+    // PLANY CENOWE
+    plans: [
+        {
+            name: "${config.pricing.plan1.name}",
+            duration: "${config.pricing.plan1.duration}",
+            oldPrice: ${config.pricing.plan1.oldPrice},
+            newPrice: ${config.pricing.plan1.newPrice},
+            badge: null
+        },
+        {
+            name: "${config.pricing.plan2.name}",
+            duration: "${config.pricing.plan2.duration}",
+            oldPrice: ${config.pricing.plan2.oldPrice},
+            newPrice: ${config.pricing.plan2.newPrice},
+            badge: "NAJPOPULARNIEJSZY",
+            featured: true
+        },
+        {
+            name: "${config.pricing.plan3.name}",
+            duration: "${config.pricing.plan3.duration}",
+            oldPrice: ${config.pricing.plan3.oldPrice},
+            newPrice: ${config.pricing.plan3.newPrice},
+            badge: "NAJLEPSZA WARTOŚĆ"
+        }
+    ],
+    
+    // STRIPE
+    stripePublicKey: "${config.pricing.stripeKey}",
+    
+    // TREŚĆ
+    content: {
+        landingHeadline: "${config.content.landingHeadline}",
+        landingSubtitle: "${config.content.landingSubtitle}",
+        testimonials: ${JSON.stringify(config.content.testimonials, null, 8)},
+        bonuses: ${JSON.stringify(config.content.bonuses, null, 8)}
+    }
+};
+
+// ============================================
+// INSTRUKCJA UŻYCIA:
+// ============================================
+// 1. Skopiuj ten plik jako "config.js"
+// 2. W każdym HTML dodaj: <script src="config.js"></script>
+// 3. W CONFIG sekcji zamień wartości na: FUNNEL_CONFIG.xyz
+// 4. Przykład: brandName: FUNNEL_CONFIG.brandName
+// ============================================`;
+        }
+
+        function showDownloadModal(config, configJS) {
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(0, 0, 0, 0.8);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 10000;
+                padding: 20px;
+            `;
+
+            modal.innerHTML = `
+                <div style="background: white; border-radius: 24px; padding: 48px; max-width: 700px; width: 100%; max-height: 90vh; overflow-y: auto;">
+                    <div style="text-align: center; margin-bottom: 32px;">
+                        <div style="font-size: 64px; margin-bottom: 16px;">🎉</div>
+                        <h2 style="font-size: 32px; font-weight: 800; margin-bottom: 8px;">Konfiguracja gotowa!</h2>
+                        <p style="color: #718096;">Twój funnel został wygenerowany</p>
+                    </div>
+
+                    <div style="background: #f7fafc; padding: 24px; border-radius: 12px; margin-bottom: 24px;">
+                        <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 16px;">📦 Co dostaniesz:</h3>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="padding: 8px 0; display: flex; align-items: center; gap: 12px;">
+                                <span style="color: #48bb78; font-weight: 700;">✓</span>
+                                <span>6 stron HTML (landing, quiz, analiza, oferta, checkout, thank-you)</span>
+                            </li>
+                            <li style="padding: 8px 0; display: flex; align-items: center; gap: 12px;">
+                                <span style="color: #48bb78; font-weight: 700;">✓</span>
+                                <span>Plik config.js z Twoimi danymi</span>
+                            </li>
+                            <li style="padding: 8px 0; display: flex; align-items: center; gap: 12px;">
+                                <span style="color: #48bb78; font-weight: 700;">✓</span>
+                                <span>5 email templates HTML</span>
+                            </li>
+                            <li style="padding: 8px 0; display: flex; align-items: center; gap: 12px;">
+                                <span style="color: #48bb78; font-weight: 700;">✓</span>
+                                <span>Dokumentacja wdrożeniowa</span>
+                            </li>
+                            <li style="padding: 8px 0; display: flex; align-items: center; gap: 12px;">
+                                <span style="color: #48bb78; font-weight: 700;">✓</span>
+                                <span>Instrukcja setup (PDF)</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div style="background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%); padding: 20px; border-radius: 12px; margin-bottom: 32px; border-left: 4px solid #667eea;">
+                        <h4 style="font-size: 16px; font-weight: 700; margin-bottom: 8px;">⚡ Następne kroki:</h4>
+                        <ol style="padding-left: 20px; color: #4a5568; font-size: 14px; line-height: 1.8;">
+                            <li>Pobierz plik config.js (przycisk poniżej)</li>
+                            <li>Otwórz pliki HTML w edytorze (VS Code)</li>
+                            <li>Dodaj <code style="background: white; padding: 2px 6px; border-radius: 4px;">&lt;script src="config.js"&gt;&lt;/script&gt;</code> w &lt;head&gt;</li>
+                            <li>W sekcji CONFIG zamień wartości na <code style="background: white; padding: 2px 6px; border-radius: 4px;">FUNNEL_CONFIG.xyz</code></li>
+                            <li>Upload do Framer/Vercel i gotowe!</li>
+                        </ol>
+                    </div>
+
+                    <div style="display: grid; gap: 12px;">
+                        <button onclick="downloadConfigFile()" style="width: 100%; padding: 16px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 12px; font-weight: 700; font-size: 16px; cursor: pointer;">
+                            📥 Pobierz config.js
+                        </button>
+                        <button onclick="copyConfigToClipboard()" style="width: 100%; padding: 16px; background: #f7fafc; color: #4a5568; border: 2px solid #e2e8f0; border-radius: 12px; font-weight: 700; font-size: 16px; cursor: pointer;">
+                            📋 Kopiuj do schowka
+                        </button>
+                        <button onclick="closeModal()" style="width: 100%; padding: 16px; background: white; color: #718096; border: none; border-radius: 12px; font-weight: 600; font-size: 14px; cursor: pointer;">
+                            Zamknij
+                        </button>
+                    </div>
+
+                    <div style="margin-top: 24px; padding-top: 24px; border-top: 1px solid #e2e8f0; text-align: center; color: #718096; font-size: 13px;">
+                        <p>💡 Potrzebujesz pomocy? Sprawdź dokumentację lub napisz na pomoc@quizfunnelpro.pl</p>
+                    </div>
+                </div>
+            `;
+
+            document.body.appendChild(modal);
+
+            // Store config for download
+            window.generatedConfig = configJS;
+
+            // Close on outside click
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+        }
+
+        function downloadConfigFile() {
+            const blob = new Blob([window.generatedConfig], { type: 'text/javascript' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'config.js';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            alert('✅ Plik config.js został pobrany!\n\nTeraz:\n1. Otwórz HTML files w edytorze\n2. Dodaj <script src="config.js"></script>\n3. Zamień wartości CONFIG na FUNNEL_CONFIG');
+        }
+
+        function copyConfigToClipboard() {
+            navigator.clipboard.writeText(window.generatedConfig).then(() => {
+                alert('✅ Konfiguracja skopiowana do schowka!\n\nWklej ją do pliku config.js');
+            });
+        }
+
+        function closeModal() {
+            const modal = document.querySelector('div[style*="position: fixed"]');
+            if (modal) {
+                modal.remove();
+            }
+        }
+
+        // Calculate discount automatically
+        ['plan1OldPrice', 'plan1NewPrice'].forEach(id => {
+            document.getElementById(id).addEventListener('input', function() {
+                const oldPrice = parseFloat(document.getElementById('plan1OldPrice').value) || 0;
+                const newPrice = parseFloat(document.getElementById('plan1NewPrice').value) || 0;
+                const discount = oldPrice > 0 ? Math.round(((oldPrice - newPrice) / oldPrice) * 100) : 0;
+                document.getElementById('plan1Discount').value = discount;
+            });
+        });
+
+        ['plan2OldPrice', 'plan2NewPrice'].forEach(id => {
+            document.getElementById(id).addEventListener('input', function() {
+                const oldPrice = parseFloat(document.getElementById('plan2OldPrice').value) || 0;
+                const newPrice = parseFloat(document.getElementById('plan2NewPrice').value) || 0;
+                const discount = oldPrice > 0 ? Math.round(((oldPrice - newPrice) / oldPrice) * 100) : 0;
+                document.getElementById('plan2Discount').value = discount;
+            });
+        });
+
+        ['plan3OldPrice', 'plan3NewPrice'].forEach(id => {
+            document.getElementById(id).addEventListener('input', function() {
+                const oldPrice = parseFloat(document.getElementById('plan3OldPrice').value) || 0;
+                const newPrice = parseFloat(document.getElementById('plan3NewPrice').value) || 0;
+                const discount = oldPrice > 0 ? Math.round(((oldPrice - newPrice) / oldPrice) * 100) : 0;
+                document.getElementById('plan3Discount').value = discount;
+            });
+        });
+
+        // Initialize
+        updatePreview();
+        updateColors();
+    </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Funnel Pro - Config Panel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 500px 1fr;
+            gap: 32px;
+        }
+
+        .panel {
+            background: white;
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+
+        .preview {
+            background: white;
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            min-height: 600px;
+        }
+
+        .header {
+            margin-bottom: 32px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 32px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .tab {
+            padding: 12px 20px;
+            background: none;
+            border: none;
+            color: #718096;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            margin-bottom: -2px;
+        }
+
+        .tab.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+
+        .tab:hover {
+            color: #667eea;
+        }
+
+        .form-section {
+            display: none;
+        }
+
+        .form-section.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 8px;
+        }
+
+        .form-help {
+            font-size: 12px;
+            color: #718096;
+            margin-top: 4px;
+        }
+
+        .form-input,
+        .form-textarea,
+        .form-select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus,
+        .form-select:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .color-input-group {
+            display: grid;
+            grid-template-columns: 60px 1fr;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .color-picker {
+            width: 60px;
+            height: 44px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .price-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .price-input {
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .add-item-btn {
+            width: 100%;
+            padding: 12px;
+            background: #f7fafc;
+            border: 2px dashed #cbd5e0;
+            border-radius: 8px;
+            color: #4a5568;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .add-item-btn:hover {
+            background: #edf2f7;
+            border-color: #667eea;
+            color: #667eea;
+        }
+
+        .item-list {
+            display: grid;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .item {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 12px;
+            padding: 12px;
+            background: #f7fafc;
+            border-radius: 8px;
+            align-items: center;
+        }
+
+        .remove-btn {
+            padding: 8px 12px;
+            background: #fed7d7;
+            color: #c53030;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 32px;
+            padding-top: 32px;
+            border-top: 2px solid #e2e8f0;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 16px 32px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(102, 126, 234, 0.5);
+        }
+
+        .btn-secondary {
+            background: #f7fafc;
+            color: #4a5568;
+            border: 2px solid #e2e8f0;
+        }
+
+        .btn-secondary:hover {
+            background: #edf2f7;
+        }
+
+        .preview-header {
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .preview-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 8px;
+        }
+
+        .preview-tabs {
+            display: flex;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .preview-tab {
+            padding: 8px 16px;
+            background: #f7fafc;
+            border: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #718096;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .preview-tab.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .preview-content {
+            background: #f7fafc;
+            border-radius: 12px;
+            padding: 24px;
+            min-height: 400px;
+        }
+
+        .preview-demo {
+            display: none;
+        }
+
+        .preview-demo.active {
+            display: block;
+        }
+
+        .demo-header {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .demo-subtitle {
+            font-size: 18px;
+            color: #4a5568;
+            margin-bottom: 24px;
+        }
+
+        .demo-button {
+            display: inline-block;
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+            margin-bottom: 24px;
+        }
+
+        .demo-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .demo-stat {
+            background: white;
+            padding: 16px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #718096;
+        }
+
+        .alert {
+            padding: 16px;
+            background: rgba(72, 187, 120, 0.1);
+            border-left: 4px solid #48bb78;
+            border-radius: 8px;
+            margin-bottom: 24px;
+        }
+
+        .alert-text {
+            font-size: 14px;
+            color: #22543d;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 1200px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .panel {
+                position: static;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- CONFIG PANEL -->
+        <div class="panel">
+            <div class="header">
+                <div class="logo">⚙️ Config Panel</div>
+                <div class="subtitle">Skonfiguruj lejek bez edycji kodu</div>
+            </div>
+
+            <div class="alert">
+                <div class="alert-text">
+                    <strong>✨ Wypełnij formularz</strong> → Kliknij "Generuj" → Pobierz gotowe pliki HTML!
+                </div>
+            </div>
+
+            <!-- TABS -->
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('basic')">Podstawy</button>
+                <button class="tab" onclick="switchTab('design')">Design</button>
+                <button class="tab" onclick="switchTab('pricing')">Cennik</button>
+                <button class="tab" onclick="switchTab('content')">Treść</button>
+            </div>
+
+            <!-- TAB 1: BASIC -->
+            <div class="form-section active" id="basic">
+                <div class="form-group">
+                    <label class="form-label">Nazwa produktu/marki *</label>
+                    <input type="text" class="form-input" id="brandName" placeholder="Demo Lejek" value="Demo Lejek">
+                    <div class="form-help">Wyświetlana w logo i nagłówkach</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Branża/Niche *</label>
+                    <input type="text" class="form-input" id="industry" placeholder="Wolność Finansowa" value="Wolność Finansowa">
+                    <div class="form-help">Np. "Fitness", "Marketing", "Inwestowanie"</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Główna obietnica *</label>
+                    <input type="text" class="form-input" id="mainPromise" placeholder="osiągniesz wolność finansową" value="osiągniesz wolność finansową">
+                    <div class="form-help">Co użytkownik osiągnie? Uzupełnia zdanie: "Dzięki temu..."</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Email wsparcia *</label>
+                    <input type="email" class="form-input" id="supportEmail" placeholder="pomoc@demolejek.pl" value="pomoc@demolejek.pl">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Telefon wsparcia</label>
+                    <input type="tel" class="form-input" id="supportPhone" placeholder="+48 123 456 789" value="+48 123 456 789">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">URL platformy/produktu *</label>
+                    <input type="url" class="form-input" id="platformUrl" placeholder="https://platforma.demolejek.pl" value="https://platforma.demolejek.pl">
+                    <div class="form-help">Link do dostępu po zakupie</div>
+                </div>
+            </div>
+
+            <!-- TAB 2: DESIGN -->
+            <div class="form-section" id="design">
+                <div class="form-group">
+                    <label class="form-label">Kolor główny (Primary) *</label>
+                    <div class="color-input-group">
+                        <input type="color" class="color-picker" id="primaryColor" value="#667eea">
+                        <input type="text" class="form-input" id="primaryColorHex" value="#667eea" readonly>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Kolor dodatkowy (Secondary) *</label>
+                    <div class="color-input-group">
+                        <input type="color" class="color-picker" id="secondaryColor" value="#764ba2">
+                        <input type="text" class="form-input" id="secondaryColorHex" value="#764ba2" readonly>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Statystyki (Social Proof)</label>
+                    <div style="display: grid; gap: 12px;">
+                        <input type="number" class="form-input" id="totalUsers" placeholder="Liczba użytkowników" value="1847">
+                        <input type="text" class="form-input" id="rating" placeholder="Ocena (np. 4.9)" value="4.9">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Czas countdown (minuty) *</label>
+                    <input type="number" class="form-input" id="countdownTime" value="10" min="1" max="60">
+                    <div class="form-help">Licznik urgency na stronie oferty</div>
+                </div>
+            </div>
+
+            <!-- TAB 3: PRICING -->
+            <div class="form-section" id="pricing">
+                <div class="form-group">
+                    <label class="form-label">Plan 1: Starter</label>
+                    <input type="text" class="form-input" id="plan1Name" placeholder="Nazwa planu" value="Starter" style="margin-bottom: 8px;">
+                    <input type="text" class="form-input" id="plan1Duration" placeholder="Czas trwania" value="2 tygodnie" style="margin-bottom: 8px;">
+                    <div class="price-grid">
+                        <input type="number" class="price-input" id="plan1OldPrice" placeholder="Cena przed" value="199">
+                        <input type="number" class="price-input" id="plan1NewPrice" placeholder="Cena po" value="119">
+                        <input type="number" class="price-input" id="plan1Discount" placeholder="% rabat" value="40" readonly>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Plan 2: Pro (Najpopularniejszy)</label>
+                    <input type="text" class="form-input" id="plan2Name" placeholder="Nazwa planu" value="Pro" style="margin-bottom: 8px;">
+                    <input type="text" class="form-input" id="plan2Duration" placeholder="Czas trwania" value="4 tygodnie" style="margin-bottom: 8px;">
+                    <div class="price-grid">
+                        <input type="number" class="price-input" id="plan2OldPrice" placeholder="Cena przed" value="349">
+                        <input type="number" class="price-input" id="plan2NewPrice" placeholder="Cena po" value="209">
+                        <input type="number" class="price-input" id="plan2Discount" placeholder="% rabat" value="40" readonly>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Plan 3: VIP (Najlepsza wartość)</label>
+                    <input type="text" class="form-input" id="plan3Name" placeholder="Nazwa planu" value="VIP" style="margin-bottom: 8px;">
+                    <input type="text" class="form-input" id="plan3Duration" placeholder="Czas trwania" value="8 tygodni" style="margin-bottom: 8px;">
+                    <div class="price-grid">
+                        <input type="number" class="price-input" id="plan3OldPrice" placeholder="Cena przed" value="599">
+                        <input type="number" class="price-input" id="plan3NewPrice" placeholder="Cena po" value="359">
+                        <input type="number" class="price-input" id="plan3Discount" placeholder="% rabat" value="40" readonly>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Stripe Public Key *</label>
+                    <input type="text" class="form-input" id="stripeKey" placeholder="pk_live_..." value="pk_test_51H...">
+                    <div class="form-help">Znajdziesz w Stripe Dashboard → API Keys</div>
+                </div>
+            </div>
+
+            <!-- TAB 4: CONTENT -->
+            <div class="form-section" id="content">
+                <div class="form-group">
+                    <label class="form-label">Nagłówek landing page *</label>
+                    <input type="text" class="form-input" id="landingHeadline" placeholder="Odkryj swój..." value="Odkryj swój Plan Wolności Finansowej w 2 minuty">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Podnagłówek landing page *</label>
+                    <textarea class="form-textarea" id="landingSubtitle" placeholder="Wypełnij krótki quiz...">Wypełnij krótki quiz i otrzymaj indywidualną strategię budowania majątku dopasowaną do Twoich celów.</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Opinie klientów (Social Proof)</label>
+                    <div class="item-list" id="testimonialsList">
+                        <div class="item">
+                            <div>
+                                <input type="text" class="form-input" placeholder="Imię" value="Anna K., 34" style="margin-bottom: 4px;">
+                                <input type="text" class="form-input" placeholder="Treść opinii" value="W 3 miesiące osiągnęłam swój cel!">
+                            </div>
+                            <button class="remove-btn" onclick="this.parentElement.remove()">✕</button>
+                        </div>
+                    </div>
+                    <button class="add-item-btn" onclick="addTestimonial()">+ Dodaj opinię</button>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Bonusy (na Thank You page)</label>
+                    <div class="item-list" id="bonusesList">
+                        <div class="item">
+                            <div>
+                                <input type="text" class="form-input" placeholder="Nazwa bonusu" value="E-book Premium" style="margin-bottom: 4px;">
+                                <input type="text" class="form-input" placeholder="Wartość" value="97 zł">
+                            </div>
+                            <button class="remove-btn" onclick="this.parentElement.remove()">✕</button>
+                        </div>
+                    </div>
+                    <button class="add-item-btn" onclick="addBonus()">+ Dodaj bonus</button>
+                </div>
+            </div>
+
+            <!-- ACTIONS -->
+            <div class="actions">
+                <button class="btn btn-secondary" onclick="resetForm()">Reset</button>
+                <button class="btn btn-primary" onclick="generateFunnel()">
+                    🚀 Generuj Lejek
+                </button>
+            </div>
+        </div>
+
+        <!-- PREVIEW -->
+        <div class="preview">
+            <div class="preview-header">
+                <div class="preview-title">Live Preview</div>
+                <div class="subtitle">Podgląd zmian w czasie rzeczywistym</div>
+
+                <div class="preview-tabs">
+                    <button class="preview-tab active" onclick="switchPreview('landing')">Landing</button>
+                    <button class="preview-tab" onclick="switchPreview('offer')">Oferta</button>
+                    <button class="preview-tab" onclick="switchPreview('checkout')">Checkout</button>
+                </div>
+            </div>
+
+            <div class="preview-content">
+                <!-- LANDING PREVIEW -->
+                <div class="preview-demo active" id="preview-landing">
+                    <div class="demo-header" id="previewHeadline">
+                        Odkryj swój Plan Wolności Finansowej w 2 minuty
+                    </div>
+                    <div class="demo-subtitle" id="previewSubtitle">
+                        Wypełnij krótki quiz i otrzymaj indywidualną strategię budowania majątku dopasowaną do Twoich celów.
+                    </div>
+                    <a href="#" class="demo-button" id="previewButton">
+                        🚀 Rozpocznij quiz
+                    </a>
+
+                    <div class="demo-stats">
+                        <div class="demo-stat">
+                            <div class="stat-number" id="previewUsers">1,847</div>
+                            <div class="stat-label">Użytkowników</div>
+                        </div>
+                        <div class="demo-stat">
+                            <div class="stat-number" id="previewRating">4.9/5</div>
+                            <div class="stat-label">Ocena</div>
+                        </div>
+                        <div class="demo-stat">
+                            <div class="stat-number">2 min</div>
+                            <div class="stat-label">Średni czas</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- OFFER PREVIEW -->
+                <div class="preview-demo" id="preview-offer">
+                    <div style="text-align: center; padding: 40px 0;">
+                        <div style="font-size: 48px; margin-bottom: 16px;">💰</div>
+                        <h2 style="font-size: 24px; margin-bottom: 16px;">Wybierz swój plan</h2>
+                        
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px;">
+                            <div style="background: white; padding: 24px; border-radius: 12px; border: 2px solid #e2e8f0;">
+                                <div style="font-weight: 700; margin-bottom: 8px;" id="previewPlan1Name">Starter</div>
+                                <div style="font-size: 32px; font-weight: 800; margin: 16px 0;" id="previewPlan1Price">119 zł</div>
+                                <div style="font-size: 13px; color: #718096;" id="previewPlan1Duration">2 tygodnie</div>
+                            </div>
+                            <div style="background: white; padding: 24px; border-radius: 12px; border: 3px solid;" id="previewPlan2Border">
+                                <div style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 4px 12px; border-radius: 50px; font-size: 11px; font-weight: 700; margin-bottom: 12px;">NAJPOPULARNIEJSZY</div>
+                                <div style="font-weight: 700; margin-bottom: 8px;" id="previewPlan2Name">Pro</div>
+                                <div style="font-size: 32px; font-weight: 800; margin: 16px 0;" id="previewPlan2Price">209 zł</div>
+                                <div style="font-size: 13px; color: #718096;" id="previewPlan2Duration">4 tygodnie</div>
+                            </div>
+                            <div style="background: white; padding: 24px; border-radius: 12px; border: 2px solid #e2e8f0;">
+                                <div style="font-weight: 700; margin-bottom: 8px;" id="previewPlan3Name">VIP</div>
+                                <div style="font-size: 32px; font-weight: 800; margin: 16px 0;" id="previewPlan3Price">359 zł</div>
+                                <div style="font-size: 13px; color: #718096;" id="previewPlan3Duration">8 tygodni</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CHECKOUT PREVIEW -->
+                <div class="preview-demo" id="preview-checkout">
+                    <div style="text-align: center; padding: 40px;">
+                        <div style="font-size: 48px; margin-bottom: 16px;">🔒</div>
+                        <h2 style="font-size: 24px; margin-bottom: 16px;">Bezpieczna płatność</h2>
+                        <p style="color: #718096; margin-bottom: 32px;">Szyfrowanie SSL • Stripe Verified</p>
+                        
+                        <div style="background: white; padding: 24px; border-radius: 12px; text-align: left; max-width: 400px; margin: 0 auto;">
+                            <div style="margin-bottom: 16px;">
+                                <div style="font-size: 13px; color: #718096; margin-bottom: 4px;">Email</div>
+                                <div style="padding: 12px; background: #f7fafc; border-radius: 6px;">user@example.com</div>
+                            </div>
+                            <div style="margin-bottom: 16px;">
+                                <div style="font-size: 13px; color: #718096; margin-bottom: 4px;">Numer karty</div>
+                                <div style="padding: 12px; background: #f7fafc; border-radius: 6px;">•••• •••• •••• 4242</div>
+                            </div>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                                <div>
+                                    <div style="font-size: 13px; color: #718096; margin-bottom: 4px;">Ważność</div>
+                                    <div style="padding: 12px; background: #f7fafc; border-radius: 6px;">12/34</div>
+                                </div>
+                                <div>
+                                    <div style="font-size: 13px; color: #718096; margin-bottom: 4px;">CVC</div>
+                                    <div style="padding: 12px; background: #f7fafc; border-radius: 6px;">•••</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Auto-update preview
+        document.getElementById('brandName').addEventListener('input', updatePreview);
+        document.getElementById('landingHeadline').addEventListener('input', updatePreview);
+        document.getElementById('landingSubtitle').addEventListener('input', updatePreview);
+        document.getElementById('totalUsers').addEventListener('input', updatePreview);
+        document.getElementById('rating').addEventListener('input', updatePreview);
+        document.getElementById('primaryColor').addEventListener('input', updateColors);
+        document.getElementById('secondaryColor').addEventListener('input', updateColors);
+
+        // Pricing inputs
+        ['plan1Name', 'plan1Duration', 'plan1NewPrice', 'plan2Name', 'plan2Duration', 'plan2NewPrice', 'plan3Name', 'plan3Duration', 'plan3NewPrice'].forEach(id => {
+            document.getElementById(id).addEventListener('input', updatePreview);
+        });
+
+        function updatePreview() {
+            document.getElementById('previewHeadline').textContent = document.getElementById('landingHeadline').value;
+            document.getElementById('previewSubtitle').textContent = document.getElementById('landingSubtitle').value;
+            document.getElementById('previewUsers').textContent = parseInt(document.getElementById('totalUsers').value || 0).toLocaleString('pl-PL');
+            document.getElementById('previewRating').textContent = document.getElementById('rating').value + '/5';
+            
+            // Plans
+            document.getElementById('previewPlan1Name').textContent = document.getElementById('plan1Name').value;
+            
